@@ -8,10 +8,10 @@
 
 :root {
   /* === Font families === */
-  --pixel: "Press Start 2P", monospace;
-  --silk: "Silkscreen", monospace;
-  --body: "Space Grotesk", sans-serif;
-  --mono: "JetBrains Mono", monospace;
+  --pixel: monospace;
+  --silk: monospace;
+  --body: system-ui, sans-serif;
+  --mono: ui-monospace, monospace;
 
   /* === Palette === */
   --purple-900: #0d0820;

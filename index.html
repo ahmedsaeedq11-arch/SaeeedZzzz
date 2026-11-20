@@ -72,12 +72,11 @@
 
     <!-- Security headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; frame-src 'self' https://momento360.com; connect-src 'none';"
+      content="default-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; frame-src 'self' https://momento360.com; connect-src 'none';"
     />
-
     <!-- Structured data: Person -->
     <script type="application/ld+json">
       {
@@ -99,12 +98,6 @@
       }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Cairo:wght@400;600;700&family=Fraunces:opsz,wght@9..144,300..700&family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="style.css" />
   </head>
 
@@ -914,6 +907,9 @@
                 width="100%"
                 height="100%"
                 allowfullscreen="allowfullscreen"
+                allow="fullscreen"
+                referrerpolicy="no-referrer"
+                sandbox="allow-scripts allow-same-origin"
                 loading="lazy"
                 style="position: absolute; inset: 0; border: none"
               ></iframe>
@@ -1537,6 +1533,9 @@
                   src="https://momento360.com/e/u/990be923242b43f592c34ebd269a2125?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=0&pitch=0&field-of-view=75&size=medium&display-plan=true"
                   title="El Abd Booth virtual tour"
                   loading="lazy"
+                  allow="fullscreen"
+                  referrerpolicy="no-referrer"
+                  sandbox="allow-scripts allow-same-origin"
                 ></iframe>
               </div>
             </article>
