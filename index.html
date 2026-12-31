@@ -75,7 +75,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'sha256-T8yQo8AXZ+sY5vp1sWwZI2a3P61brjIBWmy0fBcuanM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src https://momento360.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;"
+      content="default-src 'self'; script-src 'self' 'sha256-T8yQo8AXZ+sY5vp1sWwZI2a3P61brjIBWmy0fBcuanM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; frame-src https://momento360.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;"
     />
     <!-- Structured data: Person -->
     <script type="application/ld+json">
@@ -104,6 +104,7 @@
     <link rel="stylesheet" href="./assets/fonts/fonts.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="upgrade.css" />
+    <link rel="stylesheet" href="redesign.css" />
   </head>
 
   <body>
@@ -626,6 +627,12 @@
 
             <div class="level-node left">
               <div class="level-card">
+                <div class="level-thumb">
+                  <picture>
+                    <source srcset="./assets/zara-banner.webp" type="image/webp" />
+                    <img src="./assets/zara-banner.jpg" alt="Zara Menswear Rebrand board" loading="lazy" decoding="async" width="1100" height="2199" />
+                  </picture>
+                </div>
                 <div class="level-label">01 / BRAND</div>
                 <div class="level-title">ZARA</div>
                 <p class="level-summary">Menswear identity system.</p>
@@ -651,6 +658,12 @@
               <div class="level-empty"></div>
               <div class="level-icon"><div class="level-badge">L2</div></div>
               <div class="level-card">
+                <div class="level-thumb">
+                  <picture>
+                    <source srcset="./assets/kitchen-banner.webp" type="image/webp" />
+                    <img src="./assets/kitchen-banner.jpg" alt="Wabi-Sabi kitchen board" loading="lazy" decoding="async" width="1100" height="1571" />
+                  </picture>
+                </div>
                 <div class="level-label">02 / INTERIOR</div>
                 <div class="level-title">WABI-SABI KITCHEN</div>
                 <p class="level-summary">Organic warmth &amp; textures.</p>
@@ -672,6 +685,12 @@
 
             <div class="level-node left">
               <div class="level-card">
+                <div class="level-thumb">
+                  <picture>
+                    <source srcset="./assets/booth-banner.webp" type="image/webp" />
+                    <img src="./assets/booth-banner.jpg" alt="El Abd booth board" loading="lazy" decoding="async" width="1200" height="2400" />
+                  </picture>
+                </div>
                 <div class="level-label">03 / SPATIAL</div>
                 <div class="level-title">EL ABD BOOTH</div>
                 <p class="level-summary">360° exhibition concept.</p>

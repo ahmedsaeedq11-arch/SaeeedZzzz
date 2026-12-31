@@ -194,10 +194,31 @@ body[data-mode="play"] .intro-logo {
 }
 
 .proj-banner picture,
-.proj-banner img {
+.proj-banner img,
+.cert-img-wrap picture,
+.cert-img-wrap img,
+.formal-project-image picture,
+.formal-project-image img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
+}
+
+.cert-img-wrap picture,
+.formal-project-image picture,
+.proj-banner picture {
+  position: absolute;
+  inset: 0;
+}
+
+.cert-img-wrap img,
+.formal-project-image img {
+  object-fit: contain;
+}
+
+.proj-banner img {
+  object-fit: contain;
+  background: #120a24;
 }
 
 .avatar-photo-wrap {
@@ -209,13 +230,6 @@ body[data-mode="play"] .intro-logo {
   object-fit: cover;
 }
 
-.panel,
-.project-page,
-.profile-hud,
-.tools-hud {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 640px;
-}
 
 /* Hearts bar: keep it from covering titles */
 .hearts-bar {

@@ -9,6 +9,25 @@
 
   document.documentElement.classList.add("js");
 
+  function assetUrl(path) {
+    try {
+      return new URL(path, document.baseURI).href;
+    } catch (e) {
+      return path;
+    }
+  }
+
+  document.querySelectorAll("img").forEach((img) => {
+    img.addEventListener("error", () => {
+      const fallback = img.getAttribute("src");
+      if (!fallback || img.dataset.fallbackTried === "1") return;
+      img.dataset.fallbackTried = "1";
+      const picture = img.closest("picture");
+      if (picture) picture.querySelectorAll("source").forEach((source) => source.remove());
+      img.src = assetUrl(fallback);
+    });
+  });
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const splash = document.getElementById("intro-splash");
   const boot = document.getElementById("intro-boot");
