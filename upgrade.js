@@ -128,8 +128,8 @@
     iframe.title = "El Abd Booth — 360° Virtual Tour";
     iframe.loading = "lazy";
     iframe.referrerPolicy = "no-referrer";
-    iframe.allow = "fullscreen";
-    iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-fullscreen");
+    iframe.allow = "fullscreen; accelerometer; gyroscope";
+    iframe.setAttribute("sandbox", "allow-scripts allow-same-origin");
     iframe.setAttribute("allowfullscreen", "allowfullscreen");
     host.replaceChildren(iframe);
     if (typeof playPixelSound === "function") playPixelSound("select");
