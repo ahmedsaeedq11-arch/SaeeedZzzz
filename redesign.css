@@ -57,59 +57,20 @@ body[data-mode="play"] .hero-description {
 
 body[data-mode="play"] .profile-hud,
 body[data-mode="play"] .tools-hud,
-body[data-mode="play"] .panel,
-body[data-mode="play"] .project-page {
-  border-width: 1px;
+body[data-mode="play"] .panel:not(#projects-sec) {
   border-color: rgba(176, 138, 245, 0.55);
-  background: linear-gradient(180deg, rgba(30, 18, 58, 0.92), rgba(13, 8, 32, 0.96));
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
 }
 
-body[data-mode="play"] .section-heading h2,
-body[data-mode="play"] .proj-title {
-  font-size: clamp(1.5rem, 3vw, 2.4rem);
+body[data-mode="play"] .hero-panel .hero-title {
   letter-spacing: 0.04em;
 }
 
-.level-thumb {
-  position: relative;
-  height: 168px;
-  margin: -0.2rem -0.2rem 0.9rem;
-  overflow: hidden;
-  border: 1px solid rgba(244, 200, 66, 0.45);
-  background: #0d0820;
-}
-
-.level-thumb picture,
-.level-thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.level-thumb img {
-  object-fit: cover;
-  object-position: top center;
-  filter: saturate(0.92) contrast(1.05);
-  transition: transform 280ms steps(3, end);
-}
-
-.level-card:hover .level-thumb img {
-  transform: scale(1.04);
-}
-
-body[data-mode="play"] .level-card {
-  padding: 0.85rem;
-  background: #140e28;
-}
-
-body[data-mode="play"] .level-title {
-  font-size: 1.15rem;
-}
-
-body[data-mode="play"] .proj-banner {
-  border-color: rgba(244, 200, 66, 0.7);
-  background: #090612;
+/* Keep the original level map and mission-file stage chrome intact. */
+body[data-mode="play"] .project-page,
+body[data-mode="play"] #projects-sec {
+  border-width: 4px;
+  border-color: var(--purple-500);
 }
 
 body[data-mode="play"] .cert-card {
@@ -145,17 +106,7 @@ body[data-mode="formal"] .formal-project-image img {
     font-size: 1.7rem;
   }
 
-  .level-thumb {
-    height: 148px;
-  }
-
   .hearts-bar {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .level-card:hover .level-thumb img {
-    transform: none;
   }
 }
