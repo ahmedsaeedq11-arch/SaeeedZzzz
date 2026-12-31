@@ -8,10 +8,10 @@
 
 :root {
   /* === Font families === */
-  --pixel: monospace;
-  --silk: monospace;
-  --body: system-ui, sans-serif;
-  --mono: ui-monospace, monospace;
+  --pixel: "Press Start 2P", monospace;
+  --silk: "Silkscreen", monospace;
+  --body: "VT323", "Silkscreen", sans-serif;
+  --mono: "VT323", ui-monospace, monospace;
 
   /* === Palette === */
   --purple-900: #0d0820;
@@ -784,7 +784,7 @@ body::after {
   bottom: -2px;
   width: 100px;
   height: 150px;
-  background: url("./assets/about-pixel.png") no-repeat bottom/contain;
+  background: url("./assets/about-pixel.webp") no-repeat bottom/contain;
   image-rendering: pixelated;
   filter: drop-shadow(0 0 8px rgba(149, 102, 240, 0.4));
   transition: transform var(--t-base) var(--ease-bounce);
@@ -1651,7 +1651,7 @@ body::after {
   width: 96px;
   height: 96px;
   image-rendering: pixelated;
-  background: url("./assets/about-pixel.png") no-repeat top/cover;
+  background: url("./assets/about-pixel.webp") no-repeat top/cover;
   border: 2px solid var(--gold);
   box-shadow: 0 0 16px rgba(244, 200, 66, 0.3);
   transition:
@@ -3105,46 +3105,6 @@ body[data-mode="formal"] .hearts-bar {
   width: 100%;
   height: 100%;
   display: block;
-}
-
-
-  --purple-900: #fafaf7;
-  --purple-800: #ffffff;
-  --purple-700: #f0eee8;
-  --purple-500: #d4cce8;
-  --purple-400: #a594c4;
-  --purple-300: #6b5b8e;
-  --purple-200: #4a3f6b;
-  --gold: #c9a42a;
-  --gold-dim: #a88820;
-  --gold-soft: rgba(201, 164, 42, 0.08);
-  --green: #4a8a3a;
-  --green-dim: #3a6e2a;
-  --red: #b8453a;
-  --white: #1e123a;
-  --white-dim: #2a1f4a;
-  --muted: #6b6580;
-  --muted-bright: #4a4565;
-  --pixel-border: 1px solid var(--purple-500);
-  --pixel-border-thin: 1px solid var(--purple-400);
-  --pixel-border-gold: 1px solid var(--gold);
-  --shadow-sm:
-    0 1px 2px rgba(30, 18, 58, 0.04), 0 1px 3px rgba(30, 18, 58, 0.06);
-  --shadow: 0 2px 4px rgba(30, 18, 58, 0.05), 0 4px 12px rgba(30, 18, 58, 0.08);
-  --shadow-lg:
-    0 4px 12px rgba(30, 18, 58, 0.08), 0 12px 32px rgba(30, 18, 58, 0.12);
-  --shadow-gold:
-    0 2px 8px rgba(201, 164, 42, 0.15), 0 8px 24px rgba(201, 164, 42, 0.12);
-  --pixel: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --silk: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --body: "Inter", -apple-system, BlinkMacFont, sans-serif;
-  --mono: "JetBrains Mono", monospace;
-  --ls-wide: 0;
-  --ls-wider: 0.01em;
-  --ls-widest: 0.02em;
-  background: var(--purple-900);
-  color: var(--white);
-  --ease-pixel: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* === Formal mode: gentle cross-fade on major pieces === */
