@@ -10,6 +10,12 @@
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
   <link rel="canonical" href="https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/404.html" />
   <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+  />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -80,14 +86,6 @@
       line-height: 1;
       text-shadow: 0 0 20px rgba(244, 200, 66, 0.5);
       margin-bottom: 0.5rem;
-      animation: glitch 4s infinite;
-    }
-    @keyframes glitch {
-      0%, 100% { transform: translate(0, 0); }
-      92% { transform: translate(0, 0); }
-      93% { transform: translate(-2px, 1px); }
-      94% { transform: translate(2px, -1px); }
-      95% { transform: translate(-1px, 0); }
     }
     .error-label {
       font-family: var(--silk);
@@ -103,11 +101,7 @@
       line-height: 1.9;
       margin-bottom: 1.75rem;
     }
-    .error-msg .blink {
-      color: var(--gold);
-      animation: blink 1s step-end infinite;
-    }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .error-msg .blink { color: var(--gold); }
     .actions {
       display: flex;
       flex-direction: column;
@@ -122,12 +116,12 @@
       padding: 0.75rem 1.75rem;
       text-decoration: none;
       border: 2px solid;
-      transition: all 0.15s;
       min-width: 220px;
     }
     .btn-primary { background: var(--gold); color: #000; border-color: var(--gold-dim); }
     .btn-secondary { background: transparent; color: var(--white); border-color: var(--purple-500); }
     .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
     .footer-hint {
       margin-top: 2rem;
@@ -146,6 +140,9 @@
       font-family: var(--silk);
       font-size: 0.55rem;
       margin: 0 0.15rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn:hover { transform: none; }
     }
   </style>
 </head>

@@ -2,9 +2,9 @@ const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let _actx = null;
 let _audioEnabled = (() => {
   try {
-    return localStorage.getItem("saeed_audio") !== "off";
+    return localStorage.getItem("saeed_audio") === "on";
   } catch (e) {
-    return true;
+    return false;
   }
 })();
 function getACtx() {
@@ -54,6 +54,23 @@ function showPixelToast() {
     toast.classList.remove("slide-in");
     toast.classList.add("slide-out");
   }, 4200);
+}
+
+function playSfx(freq, dur, type) {
+  if (!_audioEnabled) return;
+  try {
+    const ctx = getACtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type || "square";
+    o.frequency.setValueAtTime(freq || 880, ctx.currentTime);
+    g.gain.setValueAtTime(0.12, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (dur || 0.12));
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(ctx.currentTime);
+    o.stop(ctx.currentTime + (dur || 0.12) + 0.02);
+  } catch (e) {}
 }
 
 function playPixelSound(type) {
@@ -327,10 +344,18 @@ if (passionsEl) {
 ════════════════════════════════ */
 (function () {
   const canvas = document.getElementById("pixel-canvas");
+  if (!canvas) return;
   const ctx = canvas.getContext("2d");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W,
     H,
-    P = [];
+    P = [],
+    raf = 0,
+    running = false;
+  function particleCount() {
+    if (reduce) return 0;
+    return window.innerWidth < 768 ? 36 : 72;
+  }
   function resize() {
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
@@ -350,6 +375,7 @@ if (passionsEl) {
       });
   }
   function draw() {
+    if (!running) return;
     ctx.clearRect(0, 0, W, H);
     P.forEach((p) => {
       ctx.globalAlpha = p.o;
@@ -361,15 +387,40 @@ if (passionsEl) {
         p.x = Math.random() * W;
       }
     });
-    requestAnimationFrame(draw);
+    raf = requestAnimationFrame(draw);
+  }
+  function start() {
+    if (reduce || document.hidden) return;
+    if (document.body.getAttribute("data-mode") === "formal") return;
+    if (running) return;
+    running = true;
+    draw();
+  }
+  function stop() {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
   }
   window.addEventListener("resize", () => {
     resize();
-    spawn(100);
+    spawn(particleCount());
   });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+  const modeObs = new MutationObserver(() => {
+    if (document.body.getAttribute("data-mode") === "formal") stop();
+    else start();
+  });
+  modeObs.observe(document.body, { attributes: true, attributeFilter: ["data-mode"] });
   resize();
-  spawn(100);
-  draw();
+  spawn(particleCount());
+  if (reduce) {
+    ctx.clearRect(0, 0, W, H);
+  } else {
+    start();
+  }
 })();
 
 /* ════════════════════════════════
@@ -422,6 +473,10 @@ function typewriter(elId, text, speed, sectionEl) {
   cursor.className = "dialogue-cursor";
   el.appendChild(cursor);
   function type() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = text;
+      return;
+    }
     if (i < text.length) {
       el.insertBefore(document.createTextNode(text[i++]), cursor);
       setTimeout(type, speed);
@@ -558,7 +613,16 @@ function openLightbox(slug) {
   const media = document.getElementById("lightbox-media");
   const cap = document.getElementById("lightbox-caption");
   if (!overlay || !media || !cap) return;
-  media.innerHTML = `<picture><source srcset="${data.webp}" type="image/webp"><img src="${data.jpg}" alt="${data.name}" /></picture>`;
+  media.replaceChildren();
+  const picture = document.createElement("picture");
+  const source = document.createElement("source");
+  source.srcset = data.webp;
+  source.type = "image/webp";
+  const img = document.createElement("img");
+  img.src = data.jpg;
+  img.alt = data.name;
+  picture.append(source, img);
+  media.appendChild(picture);
   cap.textContent = data.name + " — " + data.detail;
   overlay.classList.add("active");
   overlay.focus();
@@ -570,7 +634,7 @@ function closeLightbox() {
   const overlay = document.getElementById("lightbox-overlay");
   if (!overlay) return;
   overlay.classList.remove("active");
-  document.getElementById("lightbox-media").innerHTML = "";
+  document.getElementById("lightbox-media").replaceChildren();
   document.body.style.overflow = "";
   playPixelSound("nav");
 }
@@ -602,7 +666,7 @@ if (lightboxOverlay) {
 ════════════════════════════════ */
 (function () {
   if (!("IntersectionObserver" in window)) return;
-  // Respect reduced-motion: just show everything
+  document.documentElement.classList.add("js");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) {
     document
@@ -619,7 +683,7 @@ if (lightboxOverlay) {
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
+    { threshold: 0.01, rootMargin: "80px 0px 80px 0px" },
   );
   document
     .querySelectorAll(".reveal, .reveal-stagger")
@@ -944,6 +1008,30 @@ const formalTopbar = document.getElementById("formal-topbar");
 const formalLangEnBtn = document.getElementById("formal-lang-en");
 const formalLangArBtn = document.getElementById("formal-lang-ar");
 
+function setSafeFormalHtml(el, html) {
+  const allowed = /^(?:[^<]|<span class="hl-red">|<\/span>)*$/;
+  if (!allowed.test(html)) {
+    el.textContent = html.replace(/<[^>]+>/g, "");
+    return;
+  }
+  el.replaceChildren();
+  const parts = html.split(/(<span class="hl-red">|<\/span>)/);
+  let current = el;
+  parts.forEach((part) => {
+    if (!part) return;
+    if (part === '<span class="hl-red">') {
+      const span = document.createElement("span");
+      span.className = "hl-red";
+      el.appendChild(span);
+      current = span;
+    } else if (part === "</span>") {
+      current = el;
+    } else {
+      current.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
 function applyFormalLanguage(lang) {
   const nextLang = FORMAL_COPY[lang] ? lang : "en";
   const bundle = FORMAL_COPY[nextLang];
@@ -958,7 +1046,7 @@ function applyFormalLanguage(lang) {
   }
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
-    if (bundle[key]) el.innerHTML = bundle[key];
+    if (bundle[key]) setSafeFormalHtml(el, bundle[key]);
   });
   if (formalLangEnBtn)
     formalLangEnBtn.setAttribute("aria-pressed", String(nextLang === "en"));
@@ -1328,6 +1416,7 @@ if (pressStartBtn) {
 ════════════════════════════════ */
 document.addEventListener("click", (e) => {
   if (document.body.getAttribute("data-mode") === MODE_FORMAL) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   
   const numParticles = 6 + Math.floor(Math.random() * 4);
   for (let i = 0; i < numParticles; i++) {

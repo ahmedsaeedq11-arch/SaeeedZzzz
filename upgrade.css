@@ -1,0 +1,507 @@
+/* SAEED.EXE v5 — visual, motion, and mobile polish */
+
+html.js .reveal,
+html.js .reveal-stagger > * {
+  opacity: 0;
+}
+html.js .reveal.visible,
+html.js .reveal-stagger.visible > * {
+  opacity: 1;
+}
+
+.reveal,
+.reveal-stagger > * {
+  opacity: 1;
+  transform: none;
+}
+
+body[data-mode="play"] {
+  font-family: var(--body);
+  font-size: 1.15rem;
+}
+
+body[data-mode="play"] h1,
+body[data-mode="play"] h2,
+body[data-mode="play"] .hero-title,
+body[data-mode="play"] .intro-logo {
+  image-rendering: pixelated;
+}
+
+.hero-description,
+.dialogue-text,
+.quote-text,
+.proj-summary,
+.level-summary {
+  font-family: var(--body);
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+}
+
+/* Boot / title screen */
+#intro-splash {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(149, 102, 240, 0.22), transparent 55%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(149, 102, 240, 0.05) 0 2px,
+      transparent 2px 8px
+    ),
+    #070412;
+}
+
+.intro-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(244, 200, 66, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 100% 220%;
+  animation: intro-scan 3.6s linear infinite;
+  z-index: 1;
+}
+
+@keyframes intro-scan {
+  from { background-position: 0 -40%; }
+  to { background-position: 0 140%; }
+}
+
+.intro-boot {
+  position: absolute;
+  top: 1.4rem;
+  left: 1.4rem;
+  z-index: 3;
+  font-family: var(--silk);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: #7dffa8;
+  text-align: left;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.intro-boot p {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.intro-boot.is-ready p,
+.intro-boot p.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.intro-logo {
+  text-shadow:
+    0 0 18px rgba(244, 200, 66, 0.25),
+    4px 4px 0 #1e123a;
+}
+
+.intro-press {
+  animation: press-pulse 1.1s steps(2, end) infinite;
+}
+
+@keyframes press-pulse {
+  50% { filter: brightness(1.25); box-shadow: 0 0 18px rgba(244, 200, 66, 0.45); }
+}
+
+.intro-hint {
+  margin-top: 1rem;
+  font-family: var(--silk);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--muted-bright);
+}
+
+#intro-splash.is-booting .intro-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#intro-splash.is-ready .intro-boot {
+  opacity: 0.35;
+}
+
+/* Pixel wipe used when starting the game */
+.pixel-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+}
+
+.pixel-wipe span {
+  background: #0d0820;
+  transform: scale(1);
+  transition: transform 280ms steps(3, end), opacity 280ms steps(3, end);
+}
+
+.pixel-wipe.is-out span {
+  transform: scale(0);
+  opacity: 0;
+}
+
+/* Cards, hover, level-up */
+.level-card,
+.cert-card,
+.social-item,
+.btn,
+.tool-btn,
+.proj-nav-btn,
+.goto-project-btn {
+  transition:
+    transform 140ms steps(2, end),
+    box-shadow 140ms steps(2, end),
+    border-color 140ms steps(2, end),
+    background 140ms steps(2, end);
+}
+
+.level-card:hover,
+.cert-card:hover,
+.social-item:hover {
+  transform: translate(-3px, -3px);
+  box-shadow:
+    0 0 0 2px var(--gold),
+    8px 8px 0 #1e123a,
+    0 0 24px rgba(244, 200, 66, 0.22);
+}
+
+.level-card:active,
+.cert-card:active,
+.btn:active {
+  transform: translate(2px, 2px);
+}
+
+.btn-primary:hover,
+.goto-project-btn:hover {
+  box-shadow: 0 0 0 2px #fff3b0, 4px 4px 0 #1e123a;
+}
+
+.avatar-photo-wrap img,
+.avatar-photo-wrap picture,
+.formal-project-image img,
+.formal-project-image picture {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.proj-banner picture,
+.proj-banner img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.avatar-photo-wrap {
+  overflow: hidden;
+}
+
+.avatar-photo-wrap img {
+  image-rendering: auto;
+  object-fit: cover;
+}
+
+.panel,
+.project-page,
+.profile-hud,
+.tools-hud {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
+}
+
+/* Hearts bar: keep it from covering titles */
+.hearts-bar {
+  top: auto;
+  bottom: 1.2rem;
+  left: auto;
+  right: 1.2rem;
+  transform: none;
+  z-index: 90;
+}
+
+.play-topbar .press-start,
+.play-topbar .tool-btn,
+.play-topbar .topnav a,
+.play-topbar .hud-score,
+.play-topbar .brand {
+  white-space: nowrap;
+}
+
+.play-topbar .tool-btn {
+  font-size: 0.62rem;
+  padding: 0.38rem 0.6rem;
+}
+
+.formal-topbar-brand {
+  overflow: visible;
+  min-width: 10rem;
+}
+
+.formal-brand-name {
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
+
+/* 360 facade */
+.tour-launch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(149, 102, 240, 0.28), transparent 55%),
+    #120a24;
+  color: var(--white);
+  text-align: center;
+}
+
+.tour-launch-kicker,
+.tour-launch-copy {
+  font-family: var(--silk);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--muted-bright);
+}
+
+.tour-launch-title {
+  font-family: var(--pixel);
+  font-size: 0.78rem;
+  color: var(--gold);
+}
+
+.tour-launch:hover .tour-launch-title,
+.tour-launch:focus-visible .tour-launch-title {
+  text-shadow: 0 0 12px rgba(244, 200, 66, 0.55);
+}
+
+.formal-tour-facade {
+  position: relative;
+  min-height: 280px;
+  border: 1px solid var(--formal-line, rgba(15, 13, 20, 0.14));
+  overflow: hidden;
+}
+
+.tour-launch-formal {
+  position: relative;
+  min-height: 280px;
+  background: #f7f2e8;
+  color: #0f0d14;
+}
+
+.tour-launch-formal .tour-launch-title {
+  font-family: "Special Elite", "Courier Prime", serif;
+  color: #c81e1e;
+  font-size: 1.4rem;
+}
+
+.proj-360-viewer iframe,
+.formal-elabd-360-row iframe,
+.formal-tour-facade iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.formal-elabd-360-row {
+  position: relative;
+}
+
+/* Quest dock — handheld nav on small screens */
+.quest-dock {
+  display: none;
+}
+
+.save-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 100002;
+  background: #120a24;
+  border: 3px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--pixel);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.7rem 1rem;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 6px 6px 0 #1e123a;
+}
+
+.save-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+body.secret-palette {
+  filter: hue-rotate(48deg) saturate(1.2);
+}
+
+/* Formal polish with restored type */
+body[data-mode="formal"] {
+  font-family: "Courier Prime", "Special Elite", serif;
+}
+
+body[data-mode="formal"] h1,
+body[data-mode="formal"] h2,
+body[data-mode="formal"] h3,
+body[data-mode="formal"] .formal-name {
+  font-family: "Special Elite", "Courier Prime", serif;
+}
+
+.formal-project-image {
+  overflow: hidden;
+}
+
+.formal-project-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 980px) {
+  .formal-topnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.7rem;
+    max-width: 100%;
+  }
+
+  body[data-mode="formal"] .formal-section-title,
+  body[data-mode="formal"] .formal-lead,
+  body[data-mode="formal"] .formal-name,
+  body[data-mode="formal"] h1,
+  body[data-mode="formal"] h2 {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
+  }
+
+  .formal-container,
+  .formal-content {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}
+
+@media (max-width: 768px) {
+  body[data-mode="play"] {
+    padding-bottom: 4.6rem;
+  }
+
+  .play-topbar {
+    position: sticky;
+    top: 0;
+  }
+
+  .topnav {
+    display: none;
+  }
+
+  .quest-dock {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    background: rgba(13, 8, 32, 0.96);
+    border-top: 3px solid var(--purple-500);
+    padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom));
+  }
+
+  body[data-mode="formal"] .quest-dock {
+    display: none;
+  }
+
+  .quest-dock a {
+    font-family: var(--silk);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    color: var(--muted-bright);
+    text-decoration: none;
+    text-align: center;
+    padding: 0.55rem 0.15rem;
+  }
+
+  .quest-dock a:hover,
+  .quest-dock a:focus-visible,
+  .quest-dock a.is-active {
+    color: var(--gold);
+  }
+
+  .avatar-photo-wrap {
+    aspect-ratio: 4 / 3;
+  }
+
+  .avatar-photo-wrap img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+  }
+
+  .hearts-bar {
+    top: auto;
+    bottom: 4.7rem;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .intro-boot {
+    top: 0.8rem;
+    left: 0.8rem;
+    font-size: 0.52rem;
+  }
+
+  .intro-hint {
+    padding: 0 1rem;
+  }
+
+  .save-toast {
+    bottom: 5.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-scan,
+  .intro-press,
+  .pixel-wipe,
+  .skills-char-sprite,
+  body::after {
+    animation: none !important;
+  }
+
+  .level-card:hover,
+  .cert-card:hover,
+  .social-item:hover,
+  .btn:active {
+    transform: none;
+  }
+
+  html.js .reveal,
+  html.js .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

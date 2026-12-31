@@ -42,7 +42,7 @@
       property="og:description"
       content="Design student at Innovation University — brand, interior, and spatial design projects in a retro pixel RPG shell."
     />
-    <meta property="og:image" content="./assets/og-image.png" />
+    <meta property="og:image" content="https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_US" />
@@ -58,7 +58,7 @@
       name="twitter:description"
       content="Design student at Innovation University — brand, interior, and spatial design projects in a retro pixel RPG shell."
     />
-    <meta name="twitter:image" content="./assets/og-image.png" />
+    <meta name="twitter:image" content="https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/assets/og-image.png" />
     <meta
       name="twitter:image:alt"
       content="Ahmed Saeed pixel portfolio — purple CRT-themed preview"
@@ -75,7 +75,11 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; frame-src 'self' https://momento360.com; connect-src 'none';"
+      content="default-src 'self'; script-src 'self' 'sha256-T8yQo8AXZ+sY5vp1sWwZI2a3P61brjIBWmy0fBcuanM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src https://momento360.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;"
+    />
+    <meta
+      http-equiv="Permissions-Policy"
+      content="camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     />
     <!-- Structured data: Person -->
     <script type="application/ld+json">
@@ -89,7 +93,7 @@
           "name": "Innovation University"
         },
         "url": "https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/",
-        "image": "./assets/photo.png",
+        "image": "https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/assets/photo.webp",
         "sameAs": [
           "https://www.instagram.com/ahmed_saeed2_0",
           "https://www.behance.net/ahmedsaeed375",
@@ -98,7 +102,12 @@
       }
     </script>
 
+    <link rel="preload" href="./assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/photo.webp" as="image" type="image/webp" />
+    <link rel="stylesheet" href="./assets/fonts/fonts.css" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="upgrade.css" />
   </head>
 
   <body>
@@ -138,20 +147,26 @@
     <!-- INTRO SPLASH -->
     <div
       id="intro-splash"
-      onclick="startGame()"
       role="button"
       tabindex="0"
-      aria-label="Click to start the portfolio game"
-      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startGame();}"
     >
       <div class="intro-crt" aria-hidden="true"></div>
+      <div class="intro-scan" aria-hidden="true"></div>
+      <div class="intro-boot" id="intro-boot" aria-hidden="true">
+        <p>SAEED BIOS v5.0</p>
+        <p>MEMORY CHECK ........ OK</p>
+        <p>PIXEL CORE .......... OK</p>
+        <p>MISSION FILES ....... 03</p>
+        <p>FORMAL LINK ......... READY</p>
+      </div>
       <div class="intro-content">
         <div class="intro-pixel-bar" aria-hidden="true">
           <span></span><span></span><span></span><span></span>
         </div>
         <div class="intro-logo">AHMED<br /><span>SAEED</span><br />.EXE</div>
-        <div class="intro-sub">PORTFOLIO v4.0 — DESIGN STUDENT</div>
-        <div class="intro-press">▶ START</div>
+        <div class="intro-sub">PORTFOLIO v5.0 — DESIGN STUDENT</div>
+        <div class="intro-press">▶ PRESS START</div>
+        <p class="intro-hint">SOUND OFF BY DEFAULT · PRESS M TO TOGGLE</p>
       </div>
       <div class="intro-copyright">
         &copy; 2026 SAEED.EXE — INNOVATION UNIVERSITY — ALL RIGHTS RESERVED
@@ -179,11 +194,11 @@
       aria-label="Certificate viewer"
       tabindex="-1"
     >
-      <div id="lightbox-content" onclick="event.stopPropagation()">
+      <div id="lightbox-content">
         <button
           class="lightbox-close"
+          type="button"
           aria-label="Close certificate viewer"
-          onclick="closeLightbox()"
         >
           ×
         </button>
@@ -276,7 +291,6 @@
           class="tool-btn"
           id="enter-formal-mode"
           type="button"
-          aria-label="Switch to professional portfolio"
           title="Switch to professional portfolio"
         >
           💼 FORMAL PORTFOLIO
@@ -285,11 +299,10 @@
           class="tool-btn"
           id="audio-toggle"
           type="button"
-          aria-pressed="true"
-          aria-label="Toggle sound effects"
+          aria-pressed="false"
           title="Toggle sound effects"
         >
-          🔊 SFX
+          🔇 MUTE
         </button>
         <div class="hud-score" aria-label="Scroll score">
           SCORE: <span id="score-val">+00000</span>
@@ -311,13 +324,21 @@
             <span style="color: var(--purple-300)">LVL 03</span>
           </div>
           <div class="avatar-photo-wrap">
-            <img
-              src="./assets/photo.png"
-              alt="Ahmed Saeed"
-              width="1254"
-              height="1254"
-              decoding="async"
-            />
+            <picture>
+              <source
+                srcset="./assets/photo-400.webp 400w, ./assets/photo.webp 720w"
+                sizes="(max-width: 768px) 90vw, 240px"
+                type="image/webp"
+              />
+              <img
+                src="./assets/photo.jpg"
+                alt="Ahmed Saeed"
+                width="720"
+                height="720"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </picture>
             <div class="avatar-photo-label">PLAYER 01 / SAEED</div>
           </div>
           <div class="hud-meta">
@@ -608,7 +629,7 @@
             <div class="level-path"></div>
 
             <div class="level-node left">
-              <div class="level-card" onclick="playPixelSound('select')">
+              <div class="level-card">
                 <div class="level-label">01 / BRAND</div>
                 <div class="level-title">ZARA</div>
                 <p class="level-summary">Menswear identity system.</p>
@@ -633,7 +654,7 @@
             <div class="level-node right">
               <div class="level-empty"></div>
               <div class="level-icon"><div class="level-badge">L2</div></div>
-              <div class="level-card" onclick="playPixelSound('select')">
+              <div class="level-card">
                 <div class="level-label">02 / INTERIOR</div>
                 <div class="level-title">WABI-SABI KITCHEN</div>
                 <p class="level-summary">Organic warmth &amp; textures.</p>
@@ -654,7 +675,7 @@
             </div>
 
             <div class="level-node left">
-              <div class="level-card" onclick="playPixelSound('select')">
+              <div class="level-card">
                 <div class="level-label">03 / SPATIAL</div>
                 <div class="level-title">EL ABD BOOTH</div>
                 <p class="level-summary">360° exhibition concept.</p>
@@ -702,14 +723,17 @@
             <div class="proj-role">Brand direction / visual identity</div>
 
             <div class="proj-banner banner-tall">
-              <img
-                src="./assets/zara-banner.png"
-                alt="Zara Banner"
-                loading="lazy"
-                decoding="async"
-                width="1250"
-                height="2499"
-              />
+              <picture>
+                <source srcset="./assets/zara-banner.webp" type="image/webp" />
+                <img
+                  src="./assets/zara-banner.jpg"
+                  alt="Zara Banner"
+                  loading="lazy"
+                  decoding="async"
+                  width="1100"
+                  height="2199"
+                />
+              </picture>
             </div>
             <hr class="proj-divider" />
             <div class="proj-section-label">// MISSION BRIEF</div>
@@ -754,13 +778,13 @@
             <div class="proj-nav-footer">
               <button
                 class="proj-nav-btn return"
-                onclick="returnToMap('zara')"
+                data-return-map="zara"
               >
                 ⬆ RETURN TO MAP
               </button>
               <button
                 class="proj-nav-btn next"
-                onclick="goToProject('wabisabi','zara')"
+                data-goto="wabisabi" data-from="zara"
               >
                 NEXT MISSION ▶
               </button>
@@ -790,14 +814,17 @@
             <div class="proj-role">Concept design / spatial mood</div>
 
             <div class="proj-banner banner-kitchen">
-              <img
-                src="./assets/kitchen-banner.png"
-                alt="WabiSabi Kitchen Banner"
-                loading="lazy"
-                decoding="async"
-                width="1750"
-                height="2500"
-              />
+              <picture>
+                <source srcset="./assets/kitchen-banner.webp" type="image/webp" />
+                <img
+                  src="./assets/kitchen-banner.jpg"
+                  alt="WabiSabi Kitchen Banner"
+                  loading="lazy"
+                  decoding="async"
+                  width="1100"
+                  height="1571"
+                />
+              </picture>
             </div>
             <hr class="proj-divider" />
             <div class="proj-section-label">// MISSION BRIEF</div>
@@ -842,19 +869,19 @@
             <div class="proj-nav-footer">
               <button
                 class="proj-nav-btn prev"
-                onclick="goToProject('zara',null)"
+                data-goto="zara"
               >
                 ◀ PREV MISSION
               </button>
               <button
                 class="proj-nav-btn return"
-                onclick="returnToMap('wabisabi')"
+                data-return-map="wabisabi"
               >
                 ⬆ RETURN TO MAP
               </button>
               <button
                 class="proj-nav-btn next"
-                onclick="goToProject('elabd','wabisabi')"
+                data-goto="elabd" data-from="wabisabi"
               >
                 NEXT MISSION ▶
               </button>
@@ -884,14 +911,17 @@
             <div class="proj-role">Personal concept / booth experience</div>
 
             <div class="proj-banner banner-booth">
-              <img
-                src="./assets/booth-banner.jpg"
-                alt="El Abd Booth Banner"
-                loading="lazy"
-                decoding="async"
-                width="2000"
-                height="4000"
-              />
+              <picture>
+                <source srcset="./assets/booth-banner.webp" type="image/webp" />
+                <img
+                  src="./assets/booth-banner.jpg"
+                  alt="El Abd Booth Banner"
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="2400"
+                />
+              </picture>
             </div>
             <hr class="proj-divider" />
             <div class="proj-section-label">// MISSION BRIEF</div>
@@ -900,19 +930,12 @@
             </p>
 
             <div class="proj-section-label">// 360° BOOTH EXPERIENCE</div>
-            <div class="proj-360-viewer">
-              <iframe
-                src="https://momento360.com/e/u/990be923242b43f592c34ebd269a2125?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=0&pitch=0&field-of-view=75&size=medium&display-plan=true"
-                title="El Abd Booth — 360° Virtual Tour"
-                width="100%"
-                height="100%"
-                allowfullscreen="allowfullscreen"
-                allow="fullscreen"
-                referrerpolicy="no-referrer"
-                sandbox="allow-scripts allow-same-origin"
-                loading="lazy"
-                style="position: absolute; inset: 0; border: none"
-              ></iframe>
+            <div class="proj-360-viewer" data-tour-src="https://momento360.com/e/u/990be923242b43f592c34ebd269a2125?utm_campaign=embed&amp;utm_source=other&amp;utm_medium=embed&amp;heading=0&amp;pitch=0&amp;field-of-view=75&amp;size=medium&amp;display-plan=true">
+              <button type="button" class="tour-launch">
+                <span class="tour-launch-kicker">OPTIONAL THIRD-PARTY VIEWER</span>
+                <span class="tour-launch-title">▶ LOAD 360° TOUR</span>
+                <span class="tour-launch-copy">Loads Momento360 only when you choose. No tour data is requested before that.</span>
+              </button>
             </div>
 
             <div class="proj-section-label">// COMPLETION STATS</div>
@@ -952,13 +975,13 @@
             <div class="proj-nav-footer">
               <button
                 class="proj-nav-btn prev"
-                onclick="goToProject('wabisabi',null)"
+                data-goto="wabisabi"
               >
                 ◀ PREV MISSION
               </button>
               <button
                 class="proj-nav-btn return"
-                onclick="goToProject('wabisabi',null)"
+                data-goto="wabisabi"
               >
                 ◀ RETURN TO LEVEL MAP
               </button>
@@ -1128,6 +1151,7 @@
                 class="social-item"
                 href="https://www.instagram.com/ahmed_saeed2_0"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <div class="social-icon-box">
                   <svg
@@ -1154,6 +1178,7 @@
                 class="social-item"
                 href="https://www.behance.net/ahmedsaeed375"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <div class="social-icon-box">
                   <svg
@@ -1183,6 +1208,7 @@
                 class="social-item"
                 href="https://www.linkedin.com/in/ahmed-saeed-682673338"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <div class="social-icon-box">
                   <svg
@@ -1401,11 +1427,17 @@
           <div class="formal-projects-stack">
             <article class="formal-project-card">
               <div class="formal-project-image">
-                <img
-                  src="./assets/zara-banner.png"
-                  alt="Zara Menswear Rebrand"
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcset="./assets/zara-banner.webp" type="image/webp" />
+                  <img
+                    src="./assets/zara-banner.jpg"
+                    alt="Zara Menswear Rebrand"
+                    loading="lazy"
+                    decoding="async"
+                    width="1100"
+                    height="2199"
+                  />
+                </picture>
               </div>
               <div class="formal-project-body">
                 <div>
@@ -1444,11 +1476,17 @@
 
             <article class="formal-project-card is-reversed">
               <div class="formal-project-image">
-                <img
-                  src="./assets/kitchen-banner.png"
-                  alt="Wabi-Sabi Style Kitchen"
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcset="./assets/kitchen-banner.webp" type="image/webp" />
+                  <img
+                    src="./assets/kitchen-banner.jpg"
+                    alt="Wabi-Sabi Style Kitchen"
+                    loading="lazy"
+                    decoding="async"
+                    width="1100"
+                    height="1571"
+                  />
+                </picture>
               </div>
               <div class="formal-project-body">
                 <div>
@@ -1487,11 +1525,17 @@
             <article class="formal-project-card formal-elabd-card">
               <!-- 2-Column Grid Row (Matching Cards 1 & 2 Proportions!) -->
               <div class="formal-project-image">
-                <img
-                  src="./assets/booth-banner.jpg"
-                  alt="El Abd Booth Concept Banner"
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcset="./assets/booth-banner.webp" type="image/webp" />
+                  <img
+                    src="./assets/booth-banner.jpg"
+                    alt="El Abd Booth Concept Banner"
+                    loading="lazy"
+                    decoding="async"
+                    width="1200"
+                    height="2400"
+                  />
+                </picture>
               </div>
               <div class="formal-project-body">
                 <div>
@@ -1529,14 +1573,13 @@
               <!-- 360° Virtual Tour Viewer Row Underneath -->
               <div class="formal-elabd-360-row">
                 <div class="formal-360-badge">▶ 360° VIRTUAL TOUR EXPERIENCE</div>
-                <iframe
-                  src="https://momento360.com/e/u/990be923242b43f592c34ebd269a2125?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=0&pitch=0&field-of-view=75&size=medium&display-plan=true"
-                  title="El Abd Booth virtual tour"
-                  loading="lazy"
-                  allow="fullscreen"
-                  referrerpolicy="no-referrer"
-                  sandbox="allow-scripts allow-same-origin"
-                ></iframe>
+                <div class="formal-tour-facade" data-tour-src="https://momento360.com/e/u/990be923242b43f592c34ebd269a2125?utm_campaign=embed&amp;utm_source=other&amp;utm_medium=embed&amp;heading=0&amp;pitch=0&amp;field-of-view=75&amp;size=medium&amp;display-plan=true">
+                  <button type="button" class="tour-launch tour-launch-formal">
+                    <span class="tour-launch-kicker">Optional third-party viewer</span>
+                    <span class="tour-launch-title">Load 360° tour</span>
+                    <span class="tour-launch-copy">Momento360 loads only after you choose to open it.</span>
+                  </button>
+                </div>
               </div>
             </article>
           </div>
@@ -1715,7 +1758,7 @@
               class="formal-contact-card"
               href="https://www.instagram.com/ahmed_saeed2_0"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
             >
               <span
                 class="formal-contact-label"
@@ -1732,7 +1775,7 @@
               class="formal-contact-card"
               href="https://www.behance.net/ahmedsaeed375"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
             >
               <span
                 class="formal-contact-label"
@@ -1749,7 +1792,7 @@
               class="formal-contact-card"
               href="https://www.linkedin.com/in/ahmed-saeed-682673338"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
             >
               <span
                 class="formal-contact-label"
@@ -1807,6 +1850,15 @@
     </main>
     <!-- END FORMAL CONTENT -->
 
+    <nav class="quest-dock" id="quest-dock" aria-label="Quest navigation">
+      <a href="#about-sec">ABOUT</a>
+      <a href="#skills-sec">SKILLS</a>
+      <a href="#projects-sec">QUESTS</a>
+      <a href="#certs-sec">LOOT</a>
+      <a href="#contact-sec">PORTAL</a>
+    </nav>
+
     <script src="script.js" defer></script>
+    <script src="upgrade.js" defer></script>
   </body>
 </html>
