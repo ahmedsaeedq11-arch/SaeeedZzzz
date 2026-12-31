@@ -201,6 +201,34 @@
     }
   });
 
+  const heroAvatar = document.getElementById("hero-avatar");
+  const heroBubble = document.getElementById("hero-bubble");
+  const heroLines = ["HEY. I'M SAEED.", "PICK A MISSION.", "CLICK TO JUMP."];
+  let heroLine = 0;
+  if (heroAvatar) {
+    heroAvatar.addEventListener("click", () => {
+      if (!reduceMotion) {
+        heroAvatar.classList.remove("is-jump");
+        void heroAvatar.offsetWidth;
+        heroAvatar.classList.add("is-jump");
+      }
+      if (heroBubble) heroBubble.textContent = "LET'S GO!";
+      if (typeof playPixelSound === "function") playPixelSound("select");
+    });
+    heroAvatar.addEventListener("animationend", (event) => {
+      if (event.target === heroAvatar || event.target.classList.contains("hero-sprite")) {
+        heroAvatar.classList.remove("is-jump");
+      }
+    });
+  }
+  if (heroBubble && !reduceMotion) {
+    window.setInterval(() => {
+      if (heroAvatar && heroAvatar.classList.contains("is-jump")) return;
+      heroLine = (heroLine + 1) % heroLines.length;
+      heroBubble.textContent = heroLines[heroLine];
+    }, 2800);
+  }
+
   let brandClicks = 0;
   const brand = document.querySelector(".brand");
   if (brand) {

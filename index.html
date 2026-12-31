@@ -100,11 +100,12 @@
 
     <link rel="preload" href="./assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="./assets/photo.webp" as="image" type="image/webp" />
+    <link rel="preload" href="./assets/photo.webp" as="image" type="image/webp" media="(min-width: 769px)" />
+    <link rel="preload" href="./assets/photo-400.webp" as="image" type="image/webp" media="(max-width: 768px)" />
+    <link rel="preload" href="./assets/hero-saeed.webp" as="image" type="image/webp" />
     <link rel="stylesheet" href="./assets/fonts/fonts.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="upgrade.css" />
-    <link rel="stylesheet" href="redesign.css" />
   </head>
 
   <body>
@@ -469,16 +470,56 @@
         <!-- HERO -->
         <section class="panel hero-panel reveal" style="position: relative">
           <div class="hero-system-bar">LANDING PAGE</div>
-          <h1 class="hero-title">Ahmed Saeed</h1>
-          <p class="hero-subtitle">
-            Third-year student at <span>Innovation University</span>
-          </p>
-          <p class="hero-description">
-            Building visual work that feels honest, useful, and intentional.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects-sec">View Missions</a>
-            <a class="btn btn-secondary" href="#contact-sec">Scan / Connect</a>
+          <div class="hero-stars" aria-hidden="true"></div>
+          <div class="hero-stage">
+            <div class="hero-copy">
+              <p class="hero-kicker">MEET PLAYER 01</p>
+              <h1 class="hero-title">Ahmed Saeed</h1>
+              <p class="hero-subtitle">
+                Third-year student at <span>Innovation University</span>
+              </p>
+              <p class="hero-description">
+                Building visual work that feels honest, useful, and intentional.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#projects-sec">View Missions</a>
+                <a class="btn btn-secondary" href="#contact-sec">Scan / Connect</a>
+              </div>
+            </div>
+            <div class="hero-cast">
+              <p class="hero-bubble" id="hero-bubble">HEY. I'M SAEED.</p>
+              <button
+                type="button"
+                class="hero-avatar"
+                id="hero-avatar"
+                aria-label="Pixel avatar of Ahmed Saeed. Click to jump."
+              >
+                <span class="hero-sprite">
+                  <picture>
+                    <source srcset="./assets/hero-saeed.webp" type="image/webp" />
+                    <img
+                      src="./assets/hero-saeed.png"
+                      alt=""
+                      width="181"
+                      height="436"
+                      decoding="async"
+                    />
+                  </picture>
+                  <picture class="hero-blink" aria-hidden="true">
+                    <source srcset="./assets/hero-saeed-blink.webp" type="image/webp" />
+                    <img
+                      src="./assets/hero-saeed-blink.png"
+                      alt=""
+                      width="181"
+                      height="436"
+                      decoding="async"
+                    />
+                  </picture>
+                </span>
+              </button>
+              <div class="hero-floor" aria-hidden="true"></div>
+              <p class="hero-hint">CLICK TO JUMP</p>
+            </div>
           </div>
         </section>
 
