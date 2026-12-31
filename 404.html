@@ -10,6 +10,11 @@
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
   <link rel="canonical" href="https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/404.html" />
   <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'none'; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests"
+  />
+  <link rel="stylesheet" href="./assets/fonts.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -128,6 +133,10 @@
     .btn-primary { background: var(--gold); color: #000; border-color: var(--gold-dim); }
     .btn-secondary { background: transparent; color: var(--white); border-color: var(--purple-500); }
     .btn:hover { transform: translateY(-2px); }
+    @media (prefers-reduced-motion: reduce) {
+      .error-code, .error-msg .blink { animation: none; }
+      .btn:hover { transform: none; }
+    }
 
     .footer-hint {
       margin-top: 2rem;
