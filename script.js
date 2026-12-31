@@ -9,19 +9,37 @@ let _audioEnabled = (() => {
 })();
 function getACtx() {
   if (!_actx) _actx = new AudioCtx();
+  if (_actx.state === "suspended") _actx.resume().catch(() => {});
   return _actx;
 }
 
 /* ════════════════════════════════
    🎮 INTRO / START GAME
 ════════════════════════════════ */
+function prefersReducedMotionActive() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 function startGame() {
   playPixelSound("intro");
   const splash = document.getElementById("intro-splash");
+  if (!splash) return;
+  splash.classList.add(prefersReducedMotionActive() ? "fade-out" : "pixel-wipe");
   splash.classList.add("fade-out");
   setTimeout(() => {
     splash.style.display = "none";
-  }, 650);
+  }, prefersReducedMotionActive() ? 0 : 650);
+}
+
+const introSplash = document.getElementById("intro-splash");
+if (introSplash) {
+  introSplash.addEventListener("click", startGame);
+  introSplash.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      startGame();
+    }
+  });
 }
 
 /* ════════════════════════════════
@@ -256,6 +274,59 @@ document.querySelectorAll(".goto-project-btn").forEach((btn) => {
   btn.addEventListener("click", () => playPixelSound("select"));
 });
 
+document.querySelectorAll(".level-card").forEach((card) => {
+  card.addEventListener("click", () => playPixelSound("select"));
+});
+
+document.querySelectorAll("[data-goto]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    goToProject(btn.getAttribute("data-goto"), btn.getAttribute("data-from"));
+  });
+});
+
+document.querySelectorAll("[data-return-map]").forEach((btn) => {
+  btn.addEventListener("click", () => returnToMap(btn.getAttribute("data-return-map")));
+});
+
+function isSafeTourUrl(url) {
+  try {
+    const parsed = new URL(url, window.location.href);
+    return (
+      parsed.protocol === "https:" &&
+      parsed.hostname === "momento360.com" &&
+      parsed.pathname.startsWith("/e/u/")
+    );
+  } catch (e) {
+    return false;
+  }
+}
+
+function loadTour(container) {
+  if (!container || container.dataset.tourLoaded === "true") return;
+  const src = container.getAttribute("data-tour-src") || "";
+  if (!isSafeTourUrl(src)) return;
+  const iframe = document.createElement("iframe");
+  iframe.src = src;
+  iframe.title = container.closest(".formal-elabd-360-row")
+    ? "El Abd Booth virtual tour"
+    : "El Abd Booth — 360° Virtual Tour";
+  iframe.loading = "lazy";
+  iframe.referrerPolicy = "no-referrer";
+  iframe.setAttribute("sandbox", "allow-scripts allow-same-origin");
+  iframe.setAttribute("allow", "fullscreen");
+  iframe.setAttribute("allowfullscreen", "allowfullscreen");
+  container.replaceChildren(iframe);
+  container.dataset.tourLoaded = "true";
+  container.classList.add("tour-loaded");
+}
+
+document.querySelectorAll("[data-tour-src] .tour-load-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    playPixelSound("select");
+    loadTour(btn.closest("[data-tour-src]"));
+  });
+});
+
 /* ════════════════════════════════
    ❤️ PIXEL HEARTS — PASSIONS
 ════════════════════════════════ */
@@ -327,10 +398,19 @@ if (passionsEl) {
 ════════════════════════════════ */
 (function () {
   const canvas = document.getElementById("pixel-canvas");
-  const ctx = canvas.getContext("2d");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    canvas.style.display = "none";
+    return;
+  }
   let W,
     H,
-    P = [];
+    P = [],
+    rafId = 0,
+    running = false;
+  const particleCount = window.innerWidth < 768 ? 36 : 72;
   function resize() {
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
@@ -350,6 +430,7 @@ if (passionsEl) {
       });
   }
   function draw() {
+    if (!running) return;
     ctx.clearRect(0, 0, W, H);
     P.forEach((p) => {
       ctx.globalAlpha = p.o;
@@ -361,15 +442,40 @@ if (passionsEl) {
         p.x = Math.random() * W;
       }
     });
-    requestAnimationFrame(draw);
+    rafId = requestAnimationFrame(draw);
   }
-  window.addEventListener("resize", () => {
-    resize();
-    spawn(100);
+  function start() {
+    if (running) return;
+    if (document.hidden) return;
+    if (document.body.getAttribute("data-mode") === "formal") return;
+    running = true;
+    rafId = requestAnimationFrame(draw);
+  }
+  function stop() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  window.addEventListener(
+    "resize",
+    () => {
+      resize();
+      spawn(window.innerWidth < 768 ? 36 : 72);
+    },
+    { passive: true },
+  );
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
   });
+  const modeObserver = new MutationObserver(() => {
+    if (document.body.getAttribute("data-mode") === "formal") stop();
+    else start();
+  });
+  modeObserver.observe(document.body, { attributes: true, attributeFilter: ["data-mode"] });
   resize();
-  spawn(100);
-  draw();
+  spawn(particleCount);
+  start();
 })();
 
 /* ════════════════════════════════
@@ -426,6 +532,10 @@ function typewriter(elId, text, speed, sectionEl) {
       el.insertBefore(document.createTextNode(text[i++]), cursor);
       setTimeout(type, speed);
     }
+  }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = text;
+    return;
   }
   const obs = new IntersectionObserver(
     (entries) => {
@@ -558,7 +668,15 @@ function openLightbox(slug) {
   const media = document.getElementById("lightbox-media");
   const cap = document.getElementById("lightbox-caption");
   if (!overlay || !media || !cap) return;
-  media.innerHTML = `<picture><source srcset="${data.webp}" type="image/webp"><img src="${data.jpg}" alt="${data.name}" /></picture>`;
+  const picture = document.createElement("picture");
+  const source = document.createElement("source");
+  source.srcset = data.webp;
+  source.type = "image/webp";
+  const img = document.createElement("img");
+  img.src = data.jpg;
+  img.alt = data.name;
+  picture.append(source, img);
+  media.replaceChildren(picture);
   cap.textContent = data.name + " — " + data.detail;
   overlay.classList.add("active");
   overlay.focus();
@@ -570,7 +688,7 @@ function closeLightbox() {
   const overlay = document.getElementById("lightbox-overlay");
   if (!overlay) return;
   overlay.classList.remove("active");
-  document.getElementById("lightbox-media").innerHTML = "";
+  document.getElementById("lightbox-media").replaceChildren();
   document.body.style.overflow = "";
   playPixelSound("nav");
 }
@@ -589,6 +707,14 @@ document.querySelectorAll(".cert-card[data-cert]").forEach((card) => {
 
 // Close lightbox on overlay click or Escape
 const lightboxOverlay = document.getElementById("lightbox-overlay");
+const lightboxContent = document.getElementById("lightbox-content");
+const lightboxCloseBtn = document.querySelector(".lightbox-close");
+if (lightboxContent) {
+  lightboxContent.addEventListener("click", (e) => e.stopPropagation());
+}
+if (lightboxCloseBtn) {
+  lightboxCloseBtn.addEventListener("click", closeLightbox);
+}
 if (lightboxOverlay) {
   lightboxOverlay.addEventListener("click", closeLightbox);
   window.addEventListener("keydown", (e) => {
@@ -1071,9 +1197,20 @@ function getModeFromUrl() {
   return MODE_PLAY;
 }
 
+function dismissPlayOverlays() {
+  document.querySelectorAll(".quest-complete-overlay").forEach((el) => el.remove());
+  const heartsBar = document.getElementById("hearts-bar");
+  if (heartsBar && modeIsFormal()) heartsBar.classList.remove("visible");
+}
+
+function modeIsFormal() {
+  return (document.body.getAttribute("data-mode") || MODE_PLAY) === MODE_FORMAL;
+}
+
 function setMode(mode, options = {}) {
   const { skipScroll = false, pushState = true } = options;
   document.body.setAttribute("data-mode", mode);
+  if (mode === MODE_FORMAL) dismissPlayOverlays();
   if (pushState) {
     const nextHash = mode === MODE_FORMAL ? "#formal" : "#play";
     if (window.location.hash !== nextHash) {
@@ -1084,7 +1221,12 @@ function setMode(mode, options = {}) {
   if (playTopbar) playTopbar.hidden = mode !== MODE_PLAY;
   const splash = document.getElementById("intro-splash");
   if (mode === MODE_FORMAL && splash) splash.style.display = "none";
-  if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+  if (!skipScroll) {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+    });
+  }
 }
 
 function getTransitionOrigin(triggerEl) {
@@ -1317,7 +1459,7 @@ const pressStartBtn = document.getElementById("press-start-btn");
 if (pressStartBtn) {
   pressStartBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    playSfx(880, 0.12, "square");
+    playPixelSound("select");
     const target = document.getElementById("about-sec");
     if (target) target.scrollIntoView({ behavior: "smooth" });
   });
@@ -1328,6 +1470,8 @@ if (pressStartBtn) {
 ════════════════════════════════ */
 document.addEventListener("click", (e) => {
   if (document.body.getAttribute("data-mode") === MODE_FORMAL) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.innerWidth < 768) return;
   
   const numParticles = 6 + Math.floor(Math.random() * 4);
   for (let i = 0; i < numParticles; i++) {
@@ -1447,7 +1591,9 @@ document.addEventListener("click", (e) => {
 
     if (collected.size === 5) {
       heartsBar.classList.add("all-collected");
-      setTimeout(() => showQuestComplete(), 400);
+      setTimeout(() => {
+        if (document.body.getAttribute("data-mode") !== MODE_FORMAL) showQuestComplete();
+      }, 400);
     }
   }
 
@@ -1471,7 +1617,7 @@ document.addEventListener("click", (e) => {
     requestAnimationFrame(() => overlay.classList.add("active"));
 
     // Gold pixel particles shower
-    for (let i = 0; i < 30; i++) {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) for (let i = 0; i < 30; i++) {
       setTimeout(() => {
         const p = document.createElement("div");
         p.className = "pixel-particle";
