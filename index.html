@@ -1,1812 +1,341 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0d0820" />
-    <title>Ahmed Saeed | Pixel Portfolio</title>
-    <meta
-      name="description"
-      content="Ahmed Saeed — Third-year Design student at Innovation University. Pixel-style portfolio with branding, interior, and spatial design projects."
-    />
-    <meta name="author" content="Ahmed Saeed" />
+<html lang="en" data-mode="play">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://momento360.com; connect-src 'none'; object-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d0820">
+<title>Ahmed Saeed | Portfolio</title>
+<meta name="description" content="Ahmed Saeed, interior design and furniture student at Innovation University. One site, two portfolios: a playable pixel version and a formal one.">
+<meta name="author" content="Ahmed Saeed">
+<link rel="canonical" href="https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/">
+<meta property="og:title" content="Ahmed Saeed | Portfolio">
+<meta property="og:description" content="Interior design and furniture student. Store, kitchen and exhibition projects, in a pixel version and a formal one.">
+<meta property="og:image" content="https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pixel.css">
+<link rel="stylesheet" href="css/formal.css">
+<script src="js/site.js" defer></script>
+<script src="js/pixel.js" defer></script>
+<script src="js/formal.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs"><symbol id="heart" viewBox="0 0 16 16"><path d="M2 2h4v2h4V2h4v2h2v6h-2v2h-2v2h-2v2H6v-2H4v-2H2v-2H0V4h2z"/></symbol></svg>
+<canvas id="shift" aria-hidden="true"></canvas>
 
-    <!-- Favicons (pixel S) -->
-    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./assets/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="./assets/favicon-16x16.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="./assets/apple-touch-icon.png"
-    />
+<!-- ============ PIXEL PORTFOLIO ============ -->
+<div id="play" class="play">
+<a class="skip" href="#main-content">Skip to content</a>
+<canvas id="stars" aria-hidden="true"></canvas>
 
-    <!-- Open Graph / Facebook / LinkedIn -->
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/"
-    />
-    <meta property="og:title" content="Ahmed Saeed | Pixel Portfolio" />
-    <meta
-      property="og:description"
-      content="Design student at Innovation University — brand, interior, and spatial design projects in a retro pixel RPG shell."
-    />
-    <meta property="og:image" content="./assets/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="en_US" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:url"
-      content="https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/"
-    />
-    <meta name="twitter:title" content="Ahmed Saeed | Pixel Portfolio" />
-    <meta
-      name="twitter:description"
-      content="Design student at Innovation University — brand, interior, and spatial design projects in a retro pixel RPG shell."
-    />
-    <meta name="twitter:image" content="./assets/og-image.png" />
-    <meta
-      name="twitter:image:alt"
-      content="Ahmed Saeed pixel portfolio — purple CRT-themed preview"
-    />
-
-    <!-- Canonical -->
-    <link
-      rel="canonical"
-      href="https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/"
-    />
-
-    <!-- Security headers -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta name="referrer" content="no-referrer" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; frame-src 'self' https://momento360.com; connect-src 'none';"
-    />
-    <!-- Structured data: Person -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Ahmed Saeed",
-        "jobTitle": "Design Student",
-        "affiliation": {
-          "@type": "CollegeOrUniversity",
-          "name": "Innovation University"
-        },
-        "url": "https://ahmedsaeedq11-arch.github.io/SaeeedZzzz/",
-        "image": "./assets/photo.png",
-        "sameAs": [
-          "https://www.instagram.com/ahmed_saeed2_0",
-          "https://www.behance.net/ahmedsaeed375",
-          "https://www.linkedin.com/in/ahmed-saeed-682673338"
-        ]
-      }
-    </script>
-
-    <link rel="stylesheet" href="style.css" />
-  </head>
-
-  <body>
-    <!-- Mode transition overlay -->
-    <div id="mode-transition" aria-hidden="true">
-      <canvas id="transition-canvas"></canvas>
+<div id="intro" class="intro">
+  <canvas id="intro-city" aria-hidden="true"></canvas>
+  <div class="intro-in">
+    <div class="bar4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="intro-logo">AHMED<br><span>SAEED</span><br>.EXE</p>
+    <p class="intro-sub">PORTFOLIO v5.0 — SELECT MODE</p>
+    <div class="intro-menu">
+      <button id="start" type="button" class="intro-press">▶ START GAME</button>
+      <button id="start-formal" type="button" class="intro-alt">FORMAL PORTFOLIO</button>
     </div>
+  </div>
+  <p class="intro-copy">© 2026 SAEED.EXE — INNOVATION UNIVERSITY</p>
+</div>
 
-    <!-- Skip-link for accessibility (keyboard users) -->
-    <a href="#main-content" class="skip-link">▶ SKIP TO CONTENT</a>
+<header class="topbar">
+  <a class="brand" href="#main-content">SAEED.EXE</a>
+  <nav class="topnav" aria-label="Pixel portfolio">
+    <a href="#about-sec">About</a><a href="#skills-sec">Skills</a><a href="#projects-sec">Missions</a><a href="#certs-sec">Certs</a><a href="#contact-sec">Connect</a>
+  </nav>
+  <div class="hearts" id="quest" role="img" aria-label="Quest progress: 0 of 5 sections visited"><span>QUEST</span><div id="quest-hearts"></div></div>
+  <div class="tools">
+    <span class="score">SCORE <b id="score">+00000</b></span>
+    <button type="button" class="tool" id="sfx" aria-label="Sound: effects, effects and music, or off">♪ SOUND: FX</button>
+    <button type="button" class="tool gold" data-go="formal">FORMAL</button>
+  </div>
+</header>
 
-    <canvas id="pixel-canvas" aria-hidden="true"></canvas>
+<div class="shell">
+<aside class="side" aria-label="Player profile">
+  <div class="hud">
+    <div class="hud-top"><span>PROFILE CARD</span><span class="p3"><i class="dot"></i>LVL 04</span></div>
+    <div class="avatar"><img src="assets/img/ahmed.webp" width="473" height="616" alt="Ahmed Saeed"><b>PLAYER 01 / SAEED</b></div>
+    <dl class="meta">
+      <div><dt>Alias</dt><dd>Saeed</dd></div>
+      <div><dt>Base</dt><dd>Innovation U.</dd></div>
+      <div><dt>Class</dt><dd>Interior design</dd></div>
+      <div><dt>Stage</dt><dd>Year 04</dd></div>
+    </dl>
+    <div class="stat g"><span>HP</span><i data-w="88"></i><b>88</b></div>
+    <div class="stat y"><span>XP</span><i data-w="100"></i><b>∞</b></div>
+    <div class="stat p"><span>MP</span><i data-w="72" id="mp"></i><b id="mp-val">72</b></div>
+  </div>
+  <div class="hud">
+    <div class="hud-top"><span>TOOLS</span><span class="p3">EQUIPPED</span></div>
+    <div class="stat y wide"><span>3ds Max</span><i data-w="80"></i><b>LV4</b></div>
+    <div class="stat y wide"><span>AutoCAD</span><i data-w="80"></i><b>LV4</b></div>
+    <div class="stat y wide"><span>AI</span><i data-w="80"></i><b>LV4</b></div>
+    <div class="stat p wide"><span>Blender</span><i data-w="40"></i><b>LV2</b></div>
+    <div class="stat p wide"><span>Revit</span><i data-w="40"></i><b>LV2</b></div>
+  </div>
+  <div class="hud" aria-live="polite">
+    <div class="hud-top"><span>MISSIONS</span><span class="gold-t" id="cleared">0 / 3</span></div>
+    <div class="stat g"><span>CLEAR</span><i data-w="0" id="cleared-bar"></i><b id="cleared-pct">0%</b></div>
+  </div>
+</aside>
 
-    <!-- FLOATING HEARTS PROGRESS BAR -->
-    <div id="hearts-bar" class="hearts-bar" aria-label="Section progress">
-      <span class="hearts-bar-label">QUEST</span>
-      <div class="hearts-bar-slots">
-        <div class="heart-slot" data-section="about-sec">
-          <svg class="heart-svg empty" viewBox="0 0 16 16"><rect x="2" y="2" width="4" height="4"/><rect x="10" y="2" width="4" height="4"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg>
-        </div>
-        <div class="heart-slot" data-section="skills-sec">
-          <svg class="heart-svg empty" viewBox="0 0 16 16"><rect x="2" y="2" width="4" height="4"/><rect x="10" y="2" width="4" height="4"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg>
-        </div>
-        <div class="heart-slot" data-section="projects-sec">
-          <svg class="heart-svg empty" viewBox="0 0 16 16"><rect x="2" y="2" width="4" height="4"/><rect x="10" y="2" width="4" height="4"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg>
-        </div>
-        <div class="heart-slot" data-section="certs-sec">
-          <svg class="heart-svg empty" viewBox="0 0 16 16"><rect x="2" y="2" width="4" height="4"/><rect x="10" y="2" width="4" height="4"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg>
-        </div>
-        <div class="heart-slot" data-section="contact-sec">
-          <svg class="heart-svg empty" viewBox="0 0 16 16"><rect x="2" y="2" width="4" height="4"/><rect x="10" y="2" width="4" height="4"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg>
-        </div>
-      </div>
-      <span class="hearts-bar-count">0/5</span>
+<main id="main-content" tabindex="-1">
+  <section class="panel hero">
+    <div class="hero-copy">
+      <h1 tabindex="-1">Ahmed Saeed</h1>
+      <p class="hero-sub">Fourth-year student at <b>Innovation University</b></p>
+      <p class="hero-text">Building visual work that feels honest, useful, and intentional.</p>
     </div>
+    <div class="world" id="world" tabindex="0" role="application" aria-label="Playable map. Left and right arrows walk, up arrow enters a building, space jumps.">
+      <canvas id="world-canvas"></canvas>
+      <p class="world-hint" id="world-hint">← → WALK &nbsp; SPACE JUMP &nbsp; ↑ ENTER</p>
+    </div>
+    <div class="pad">
+      <button type="button" data-pad="left" aria-label="Walk left">◀</button>
+      <button type="button" data-pad="right" aria-label="Walk right">▶</button>
+      <button type="button" data-pad="jump">JUMP</button>
+      <button type="button" data-pad="enter" class="pad-go" id="enter" disabled>FIND A DOOR</button>
+    </div>
+  </section>
 
-    <!-- INTRO SPLASH -->
-    <div
-      id="intro-splash"
-      onclick="startGame()"
-      role="button"
-      tabindex="0"
-      aria-label="Click to start the portfolio game"
-      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startGame();}"
-    >
-      <div class="intro-crt" aria-hidden="true"></div>
-      <div class="intro-content">
-        <div class="intro-pixel-bar" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
-        <div class="intro-logo">AHMED<br /><span>SAEED</span><br />.EXE</div>
-        <div class="intro-sub">PORTFOLIO v4.0 — DESIGN STUDENT</div>
-        <div class="intro-press">▶ START</div>
-      </div>
-      <div class="intro-copyright">
-        &copy; 2026 SAEED.EXE — INNOVATION UNIVERSITY — ALL RIGHTS RESERVED
+  <section class="panel" id="about-sec" data-quest>
+    <div class="win"><i class="c"></i><i class="m"></i><i class="x"></i><span>PLAYER 01 / ABOUT_SAEED.exe</span></div>
+    <div class="body">
+      <div class="head"><p class="eyebrow">PLAYER 01 / ABOUT</p><h2>About Saeed</h2></div>
+      <div class="dialogue">
+        <b class="who">SAEED.EXE</b>
+        <canvas class="face" id="face" width="240" height="240" role="img" aria-label="Pixel portrait of Ahmed"></canvas>
+        <p id="talk">I am a design student focused on building work that communicates clearly and feels worth using. I care about direction, atmosphere, and whether an idea genuinely serves the person receiving it.</p>
+        <button type="button" id="more">▼ MORE</button>
       </div>
     </div>
+  </section>
 
-    <!-- KONAMI EASTER EGG TOAST -->
-    <div
-      class="konami-toast"
-      id="konami-toast"
-      role="status"
-      aria-live="polite"
-    >
-      <div class="konami-toast-title">⚡ SECRET MODE ACTIVATED ⚡</div>
-      <div class="konami-toast-sub">
-        MP → ∞ — INFINITE VICTORY FANFARE ENABLED
+  <section class="panel" id="skills-sec" data-quest>
+    <div class="win"><i class="c"></i><i class="m"></i><i class="x"></i><span>SKILLS CARD / LOADOUT.exe</span></div>
+    <div class="body">
+      <div class="head"><p class="eyebrow">PLAYER STATS / SKILLS &amp; PASSIONS</p><h2>Skills Loadout</h2></div>
+      <div class="load">
+        <div><h3>WEAPONS</h3><div id="pips"></div></div>
+        <div><h3>PASSIONS</h3><div id="passions"></div></div>
       </div>
     </div>
+  </section>
 
-    <!-- CERTIFICATE LIGHTBOX -->
-    <div
-      id="lightbox-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Certificate viewer"
-      tabindex="-1"
-    >
-      <div id="lightbox-content" onclick="event.stopPropagation()">
-        <button
-          class="lightbox-close"
-          aria-label="Close certificate viewer"
-          onclick="closeLightbox()"
-        >
-          ×
-        </button>
-        <div id="lightbox-media"></div>
-        <div class="lightbox-caption" id="lightbox-caption"></div>
+  <section class="panel" id="philosophy-sec">
+    <div class="win"><i class="c"></i><i class="m"></i><i class="x"></i><span>CORE CODE / PHILOSOPHY.ini</span></div>
+    <div class="body">
+      <div class="head"><p class="eyebrow">CORE CODE / PHILOSOPHY</p><h2>Design Philosophy</h2></div>
+      <blockquote>Anything I make has to be useful to the person receiving it, come from real conviction, and deliver its purpose without pretending.</blockquote>
+    </div>
+  </section>
+
+  <section class="panel" id="projects-sec" data-quest>
+    <div class="win"><i class="c"></i><i class="m"></i><i class="x"></i><span>MISSION LOG / WORLD_MAP.exe</span></div>
+    <div class="body">
+      <div class="head"><p class="eyebrow">MISSION LOG / SELECTED PROJECTS</p><h2>Selected Projects</h2></div>
+      <ol class="map">
+        <li data-node="zara"><b>L1</b><a href="#project-zara"><img src="assets/img/zara-1.webp" width="560" height="309" alt="" loading="lazy"><small>01 / RETAIL</small><strong>ZARA STORE</strong><span>Menswear store interior.</span><em>▶ OPEN MISSION FILE</em></a></li>
+        <li data-node="kitchen"><b>L2</b><a href="#project-kitchen"><img src="assets/img/kitchen-front.webp" width="430" height="317" alt="" loading="lazy"><small>02 / INTERIOR</small><strong>WABI-SABI KITCHEN</strong><span>Organic warmth &amp; textures.</span><em>▶ OPEN MISSION FILE</em></a></li>
+        <li data-node="booth"><b>L3</b><a href="#project-booth"><img src="assets/img/booth-hall.webp" width="860" height="572" alt="" loading="lazy"><small>03 / SPATIAL</small><strong>EL ABD BOOTH</strong><span>360° exhibition concept.</span><em>▶ OPEN MISSION FILE</em></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="mission" id="project-zara">
+    <div class="win gold"><i class="c"></i><i class="m"></i><i class="x"></i><span>MISSION FILE 01 — ZARA STORE</span><b>LVL 01</b></div>
+    <div class="body">
+      <p class="tag">LEVEL 01 — COMMERCIAL INTERIOR</p>
+      <h2>Zara Menswear Store</h2>
+      <p class="role">Interior concept / plan, sections, renders</p>
+      <div class="screen" data-screen="zara"></div>
+      <p class="full"><button type="button" data-board="zara" data-title="Zara store, full board">▣ OPEN THE FULL BOARD</button></p>
+      <div class="split"><div>
+      <h3>// MISSION BRIEF</h3>
+      <p>A contemporary store drawn from organic form and wabi-sabi. Natural materials and the way the floor is organised lead the shopping, and the brand keeps its identity.</p>
+            <h3>// COMPLETION STATS (SELF-RATED)</h3>
+      <div class="stat p wide"><span>Design</span><i data-w="92"></i><b>92%</b></div>
+      <div class="stat y wide"><span>Render magic</span><i data-w="88"></i><b>88%</b></div>
+      <div class="stat g wide"><span>Brand impact</span><i data-w="95"></i><b>95%</b></div>
+      </div><div>
+      <h3>// BLUEPRINT ↔ RENDER</h3>
+      <div class="cmp tall"><img src="assets/img/zara-line.webp" width="194" height="305" alt="Line drawing of the store plan" loading="lazy"><img src="assets/img/zara-plan.webp" width="194" height="305" alt="Rendered plan of the store" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Slide between the store drawing and its render"><i></i></div>
+      </div></div>
+      <div class="foot"><button type="button" data-clear="zara" data-to="projects-sec">▲ BACK TO MAP</button><button type="button" class="gold" data-clear="zara" data-to="project-kitchen">NEXT MISSION ▶</button></div>
+    </div>
+  </section>
+
+  <section class="mission" id="project-kitchen">
+    <div class="win gold"><i class="c"></i><i class="m"></i><i class="x"></i><span>MISSION FILE 02 — WABI-SABI KITCHEN</span><b>LVL 02</b></div>
+    <div class="body">
+      <p class="tag">LEVEL 02 — INTERIOR DESIGN</p>
+      <h2>Wabi-Sabi Style Kitchen</h2>
+      <p class="role">Concept design / spatial mood</p>
+      <div class="screen" data-screen="kitchen"></div>
+      <p class="full"><button type="button" data-board="kitchen" data-title="Wabi-sabi kitchen, full board">▣ OPEN THE FULL BOARD</button></p>
+      <div class="split"><div>
+      <h3>// MISSION BRIEF</h3>
+      <p>An interior concept balancing natural materials, calm textures, and minimal spatial atmosphere. Every inside corner is curved, and a round-ended bar seats three.</p>
+            <h3>// COMPLETION STATS (SELF-RATED)</h3>
+      <div class="stat p wide"><span>Design</span><i data-w="90"></i><b>90%</b></div>
+      <div class="stat g wide"><span>Atmosphere</span><i data-w="96"></i><b>96%</b></div>
+      <div class="stat y wide"><span>Material study</span><i data-w="88"></i><b>88%</b></div>
+      </div><div>
+      <h3>// BLUEPRINT ↔ RENDER</h3>
+      <div class="cmp"><img src="assets/img/kitchen-line.webp" width="336" height="343" alt="Line drawing of the kitchen plan" loading="lazy"><img src="assets/img/kitchen-plan.webp" width="336" height="343" alt="Rendered plan of the kitchen" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Slide between the kitchen drawing and its render"><i></i></div>
+      </div></div>
+      <div class="foot"><button type="button" data-to="project-zara">◀ PREV</button><button type="button" data-clear="kitchen" data-to="projects-sec">▲ BACK TO MAP</button><button type="button" class="gold" data-clear="kitchen" data-to="project-booth">NEXT MISSION ▶</button></div>
+    </div>
+  </section>
+
+  <section class="mission" id="project-booth">
+    <div class="win gold"><i class="c"></i><i class="m"></i><i class="x"></i><span>MISSION FILE 03 — EL ABD BOOTH</span><b>LVL 03</b></div>
+    <div class="body">
+      <p class="tag">LEVEL 03 — SPATIAL EXPERIENCE</p>
+      <h2>El Abd Booth Concept</h2>
+      <p class="role">Personal concept / booth experience</p>
+      <div class="screen" data-screen="booth"></div>
+      <p class="full"><button type="button" data-board="booth" data-title="El Abd booth, full board">▣ OPEN THE FULL BOARD</button></p>
+      <h3>// MISSION BRIEF</h3>
+      <p>A 10 × 10 m exhibition booth for El Abd sweets, grown from one shape: the triangle shared by Ancient Egyptian and Nubian architecture.</p>
+      <h3>// 360° BOOTH EXPERIENCE</h3>
+      <div class="tour" id="tour"><button type="button" class="gold" id="tour-go">▶ LOAD 360° TOUR</button><p>Loads a viewer from momento360.com.</p></div>
+      <p class="alt"><a href="https://momento360.com/e/u/990be923242b43f592c34ebd269a2125?heading=0&amp;pitch=0&amp;field-of-view=75&amp;size=medium&amp;display-plan=true" target="_blank" rel="noopener noreferrer">Or open it in a new tab</a></p>
+      <h3>// COMPLETION STATS (SELF-RATED)</h3>
+      <div class="stat y wide"><span>Concept</span><i data-w="96"></i><b>96%</b></div>
+      <div class="stat p wide"><span>Experience</span><i data-w="92"></i><b>92%</b></div>
+      <div class="stat g wide"><span>Presentation</span><i data-w="90"></i><b>90%</b></div>
+      <div class="foot"><button type="button" data-to="project-kitchen">◀ PREV</button><button type="button" data-clear="booth" data-to="projects-sec">▲ BACK TO MAP</button><button type="button" class="gold" data-clear="booth" data-to="certs-sec">CLAIM REWARDS ▶</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="certs-sec" data-quest>
+    <div class="win"><i class="c"></i><i class="m"></i><i class="x"></i><span>ACHIEVEMENTS / CERTIFICATES.exe</span></div>
+    <div class="body">
+      <div class="head"><p class="eyebrow">PLAYER ACHIEVEMENTS / CERTIFICATES</p><h2>Certificates &amp; Training</h2></div>
+      <div class="certs">
+        <button type="button" data-cert="cucina"><img src="assets/img/cert-cucina.webp" width="1100" height="756" alt="" loading="lazy"><b>Cucina Factory Training</b><span>Furniture &amp; Kitchen Manufacturing — May 2026</span></button>
+        <button type="button" data-cert="knauf"><img src="assets/img/cert-knauf.webp" width="1100" height="749" alt="" loading="lazy"><b>Knauf Training Center</b><span>Ceilings, Partitions &amp; Wall Systems — Sep 2025</span></button>
+        <button type="button" data-cert="iti-furniture"><img src="assets/img/cert-iti-furniture.webp" width="786" height="1100" alt="" loading="lazy"><b>ITI — Furniture Design</b><span>Fundamentals, 30 hours — Jul 2025</span></button>
+        <button type="button" data-cert="iti-3d"><img src="assets/img/cert-iti-3d.webp" width="774" height="1100" alt="" loading="lazy"><b>ITI — Advanced Training</b><span>3D Modeling for Interior Design, 60 hours — Aug 2025</span></button>
       </div>
     </div>
+  </section>
 
-    <!-- PIXEL SIDE TOAST -->
-    <div id="pixel-toast">
-      <div class="toast-trophy">🏆</div>
-      <div class="toast-body">
-        <div class="toast-title">ALL MISSIONS COMPLETE!</div>
-        <div class="toast-sub">PLAYER 01 / SAEED — PORTFOLIO CLEARED</div>
-        <div class="toast-stars">★ ★ ★</div>
+  <section class="panel" id="contact-sec" data-quest>
+    <div class="win"><i class="c"></i><i class="m"></i><i class="x"></i><span>PORTAL / CONTACT.exe</span></div>
+    <div class="body">
+      <div class="head"><p class="eyebrow">PORTAL / CONTACT &amp; SOCIALS</p><h2>Open, Connect</h2></div>
+      <div class="social">
+        <a href="https://www.instagram.com/ahmed_saeed2_0" target="_blank" rel="noopener noreferrer"><b>Instagram</b><span>@ahmed_saeed2_0</span></a>
+        <a href="https://www.behance.net/ahmedsaeed375" target="_blank" rel="noopener noreferrer"><b>Behance</b><span>ahmedsaeed375</span></a>
+        <a href="https://www.linkedin.com/in/ahmed-saeed-682673338" target="_blank" rel="noopener noreferrer"><b>LinkedIn</b><span>ahmed-saeed-682673338</span></a>
       </div>
+      <button type="button" class="warp" data-go="formal"><b>WARP ZONE</b><span>Enter the formal portfolio ▶</span></button>
     </div>
+  </section>
+  <p class="end">STUDENT PROJECTS — ZARA AND EL ABD ARE STUDY BRIEFS, NOT COMMISSIONS</p>
+</main>
+</div>
 
-    <!-- TOPBAR — Formal -->
-    <header class="formal-topbar" id="formal-topbar" role="banner" hidden>
-      <div class="formal-topbar-inner">
-        <div class="formal-topbar-brand">
-          <a class="formal-brand" href="#formal-hero">
-            <span class="formal-brand-name" data-i18n="brand.name"
-              >Ahmed Saeed</span
-            >
-            <span class="formal-brand-role" data-i18n="brand.role"
-              >Formal portfolio for internships and creative work</span
-            >
-          </a>
-        </div>
-        <nav
-          class="formal-topnav"
-          role="navigation"
-          aria-label="Formal navigation"
-        >
-          <a href="#formal-profile" data-i18n="nav.profile">Profile</a>
-          <a href="#formal-projects" data-i18n="nav.projects">Projects</a>
-          <a href="#formal-strengths" data-i18n="nav.strengths">Strengths</a>
-          <a href="#formal-training" data-i18n="nav.training">Training</a>
-          <a href="#formal-contact" data-i18n="nav.contact">Contact</a>
-        </nav>
-        <div class="formal-topbar-actions">
-          <div class="formal-lang-switch" aria-label="Formal language switcher">
-            <button
-              class="formal-lang-btn"
-              id="formal-lang-en"
-              type="button"
-              aria-pressed="true"
-            >
-              EN
-            </button>
-            <button
-              class="formal-lang-btn"
-              id="formal-lang-ar"
-              type="button"
-              aria-pressed="false"
-            >
-              AR
-            </button>
-          </div>
-          <button
-            class="tool-btn"
-            id="enter-play-mode"
-            type="button"
-            aria-label="Switch to creative play mode"
-            title="Switch to creative play mode"
-            data-i18n="actions.play"
-          >
-            Play Mode
-          </button>
-        </div>
-      </div>
-    </header>
+<div class="toast" id="toast" role="status"></div>
+<div class="banner" id="banner" hidden><b>★ QUEST COMPLETE ★</b><span>ALL 5 HEARTS &amp; +2,500 COINS COLLECTED!</span><button type="button" id="banner-ok">▶ CONTINUE</button></div>
+</div>
 
-    <!-- TOPBAR — Play (pixel RPG) -->
-    <header class="topbar play-topbar" id="play-topbar" role="banner">
-      <div class="hud-left">
-        <a class="brand" href="#main-content">SAEED.EXE</a>
-        <a href="#about-sec" class="press-start" id="press-start-btn" role="button">▶ START</a>
-      </div>
-      <nav class="topnav" role="navigation" aria-label="Main navigation">
-        <a href="#about-sec">About</a>
-        <a href="#philosophy-sec">Philosophy</a>
-        <a href="#projects-sec">Missions</a>
-        <a href="#contact-sec">Connect</a>
-      </nav>
-      <div class="topbar-tools">
-        <button
-          class="tool-btn"
-          id="enter-formal-mode"
-          type="button"
-          aria-label="Switch to professional portfolio"
-          title="Switch to professional portfolio"
-        >
-          💼 FORMAL PORTFOLIO
-        </button>
-        <button
-          class="tool-btn"
-          id="audio-toggle"
-          type="button"
-          aria-pressed="true"
-          aria-label="Toggle sound effects"
-          title="Toggle sound effects"
-        >
-          🔊 SFX
-        </button>
-        <div class="hud-score" aria-label="Scroll score">
-          SCORE: <span id="score-val">+00000</span>
-        </div>
-      </div>
-    </header>
+<!-- ============ FORMAL PORTFOLIO ============ -->
+<div id="formal" class="cv" hidden>
+<header class="cv-top"><div class="cv-in">
+  <img class="cv-photo" src="assets/img/ahmed-cv.webp" width="246" height="314" alt="Ahmed Saeed">
+  <div class="cv-id">
+    <h1 tabindex="-1" data-ar="أحمد سعيد">Ahmed Saeed</h1>
+    <p class="cv-role" data-ar="طالب تصميم داخلي وأثاث">Interior Design and Furniture Student</p>
+    <ul class="cv-contact">
+      <li data-ar="مصر">Egypt</li>
+      <li><a href="https://www.linkedin.com/in/ahmed-saeed-682673338" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://www.behance.net/ahmedsaeed375" target="_blank" rel="noopener noreferrer">Behance</a></li>
+      <li><a href="https://www.instagram.com/ahmed_saeed2_0" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+    </ul>
+  </div>
+  <div class="cv-tools"><button type="button" id="lang" lang="ar">العربية</button><button type="button" data-go="play" data-ar="نسخة البكسل">Pixel version</button></div>
+</div></header>
 
-    <div class="page-shell play-shell">
-      <!-- ★ STICKY SIDEBAR ★ -->
-      <aside
-        class="sidebar reveal"
-        role="complementary"
-        aria-label="Player profile"
-      >
-        <!-- Profile Card -->
-        <div class="profile-hud">
-          <div class="hud-header">
-            <span>PROFILE CARD</span>
-            <span style="color: var(--purple-300)">LVL 03</span>
-          </div>
-          <div class="avatar-photo-wrap">
-            <img
-              src="./assets/photo.png"
-              alt="Ahmed Saeed"
-              width="1254"
-              height="1254"
-              decoding="async"
-            />
-            <div class="avatar-photo-label">PLAYER 01 / SAEED</div>
-          </div>
-          <div class="hud-meta">
-            <div class="hud-meta-row"><span>Alias</span><span>Saeed</span></div>
-            <div class="hud-meta-row">
-              <span>Base</span><span>Innovation U.</span>
-            </div>
-            <div class="hud-meta-row">
-              <span>Role</span><span>Design Student</span>
-            </div>
-            <div class="hud-meta-row">
-              <span>Stage</span><span>Year 03</span>
-            </div>
-            <div class="hud-meta-row">
-              <span class="exp-label"
-                ><svg class="pixel-inf-svg" viewBox="0 0 16 8" aria-hidden="true"><path d="M2,0 h4 v2 h-4 z M10,0 h4 v2 h-4 z M0,2 h2 v4 h-2 z M14,2 h2 v4 h-2 z M2,6 h4 v2 h-4 z M10,6 h4 v2 h-4 z M6,2 h4 v4 h-4 z" fill="var(--gold)" shape-rendering="crispEdges"/></svg><span>EXP</span></span
-              ><span style="color: var(--gold)">MAX</span>
-            </div>
-          </div>
-          <div class="stat-bars">
-            <div class="stat-row">
-              <div class="stat-label" style="color: var(--green)">HP</div>
-              <div class="stat-bar-bg">
-                <div class="stat-bar-fill hp"></div>
-              </div>
-              <div class="stat-val" style="color: var(--green)">88</div>
-            </div>
-            <div class="stat-row">
-              <div class="stat-label" style="color: var(--gold)">XP</div>
-              <div class="stat-bar-bg">
-                <div class="stat-bar-fill xp"></div>
-              </div>
-              <div class="stat-val" style="color: var(--gold)"><svg class="pixel-inf-svg" viewBox="0 0 16 8" aria-hidden="true"><path d="M2,0 h4 v2 h-4 z M10,0 h4 v2 h-4 z M0,2 h2 v4 h-2 z M14,2 h2 v4 h-2 z M2,6 h4 v2 h-4 z M10,6 h4 v2 h-4 z M6,2 h4 v4 h-4 z" fill="var(--gold)" shape-rendering="crispEdges"/></svg></div>
-            </div>
-            <div class="stat-row">
-              <div class="stat-label" style="color: var(--purple-300)">MP</div>
-              <div class="stat-bar-bg">
-                <div class="stat-bar-fill mp"></div>
-              </div>
-              <div class="stat-val" style="color: var(--purple-300)">72</div>
-            </div>
-          </div>
-        </div>
+<main class="cv-in">
+<section class="cv-sec" id="cv-profile"><h2 data-ar="نبذة">Profile</h2>
+  <div><p data-ar="طالب تصميم داخلي وأثاث بجامعة الابتكار، له مشاريع دراسية في تصميم المتاجر والمطابخ وأجنحة المعارض. يشمل كل مشروع المساقط الأفقية والقطاعات واختيار الخامات واللقطات النهائية. تلقى تدريبًا في تصنيع الأثاث والمطابخ، وأنظمة الأسقف والقواطيع، والنمذجة ثلاثية الأبعاد. متاح للتدريب ولأعمال حرة مختارة.">Interior design and furniture student at Innovation University, with academic projects in retail, kitchen and exhibition design. Each project covers floor plans, sections, material selection and final renders. Trained in furniture and kitchen manufacturing, ceiling and partition systems, and 3D modeling. Available for internships and selective freelance work.</p></div></section>
 
-        <!-- Tools Card -->
-        <div class="tools-hud">
-          <div class="hud-header" style="margin-bottom: 0.65rem">
-            <span>TOOLS</span
-            ><span style="color: var(--purple-300)">EQUIPPED</span>
-          </div>
-          <div class="tool-row">
-            <span class="tool-name">3DS Max</span>
-            <div class="tool-bar-bg">
-              <div
-                class="tool-bar-fill"
-                style="width: 80%; background: var(--gold)"
-              ></div>
-            </div>
-            <span class="tool-lv" style="color: var(--gold)">LV4</span>
-          </div>
-          <div class="tool-row">
-            <span class="tool-name">AutoCAD</span>
-            <div class="tool-bar-bg">
-              <div
-                class="tool-bar-fill"
-                style="width: 80%; background: var(--gold)"
-              ></div>
-            </div>
-            <span class="tool-lv" style="color: var(--gold)">LV4</span>
-          </div>
-          <div class="tool-row">
-            <span class="tool-name">AI Learning</span>
-            <div class="tool-bar-bg">
-              <div
-                class="tool-bar-fill"
-                style="width: 60%; background: var(--gold)"
-              ></div>
-            </div>
-            <span class="tool-lv" style="color: var(--gold)">LV3</span>
-          </div>
-          <div class="tool-row">
-            <span class="tool-name">Blender</span>
-            <div class="tool-bar-bg">
-              <div
-                class="tool-bar-fill"
-                style="width: 40%; background: var(--purple-300)"
-              ></div>
-            </div>
-            <span class="tool-lv" style="color: var(--purple-300)">LV2</span>
-          </div>
-          <div class="tool-row">
-            <span class="tool-name">Revit</span>
-            <div class="tool-bar-bg">
-              <div
-                class="tool-bar-fill"
-                style="width: 20%; background: var(--muted)"
-              ></div>
-            </div>
-            <span class="tool-lv" style="color: var(--muted)">LV1</span>
-          </div>
-        </div>
+<section class="cv-sec" id="cv-education"><h2 data-ar="التعليم">Education</h2>
+  <div><h3 data-ar="جامعة الابتكار، مصر">Innovation University, Egypt</h3>
+  <p data-ar="كلية الفنون، قسم التصميم الداخلي والأثاث. الفرقة الرابعة.">Faculty of Arts, Interior Design and Furniture Department. Fourth-year student.</p></div></section>
 
-        <!-- Mission Progress Card -->
-        <div
-          class="tools-hud progress-hud"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          <div class="hud-header" style="margin-bottom: 0.65rem">
-            <span>MISSIONS</span>
-            <span id="mission-progress-label" style="color: var(--gold)"
-              >0 / 3</span
-            >
-          </div>
-          <div class="progress-hud-row">
-            <span id="progress-label">CLEARED</span>
-            <div class="progress-hud-bar-bg">
-              <div
-                class="progress-hud-bar-fill"
-                id="mission-progress-fill"
-                style="width: 0%"
-              ></div>
-            </div>
-            <span class="progress-hud-pct" id="mission-progress-pct">0%</span>
-          </div>
-        </div>
-      </aside>
+<section class="cv-sec" id="cv-projects"><h2 data-ar="المشاريع الأكاديمية">Academic projects</h2>
+  <div>
+  <article>
+    <h3 data-ar="جناح عرض العبد">El Abd Exhibition Booth</h3>
+    <p class="cv-meta" data-ar="مقرر تصميم المعارض، العام الجامعي 2025–2026">Exhibition Design course, academic year 2025–2026</p>
+    <ul>
+      <li data-ar="تصميم جناح دعائي بمساحة 10 × 10 متر لعلامة حلويات مصرية، انطلاقًا من المثلث المشترك بين العمارة المصرية القديمة والعمارة النوبية.">Designed a 10 × 10 m promotional booth for an Egyptian sweets brand, based on the triangle shared by Ancient Egyptian and Nubian architecture.</li>
+      <li data-ar="إعداد مساقط الأثاث والتوزيع والإضاءة والحركة، مع مسارات منفصلة للعملاء والعاملين.">Prepared furniture, zoning, lighting and circulation plans, with separate customer and staff routes.</li>
+      <li data-ar="اختيار خامات خفيفة وقابلة للفك والتركيب بتشطيبات حجرية وخشبية.">Selected lightweight, modular materials with stone and wood finishes.</li>
+      <li data-ar="إعداد جدول أثاث وتجهيزات من 20 بندًا بتكلفة تقديرية 124,200 فرنك سويسري.">Compiled a 20-item furniture, fixtures and equipment schedule with an estimated total of CHF 124,200.</li>
+    </ul>
+    <div class="cv-figs"><figure data-r="1.503"><img src="assets/img/booth-hall.webp" width="860" height="572" alt="Render of the booth in an exhibition hall" loading="lazy"><figcaption data-ar="المنظور الرئيسي">Main perspective</figcaption></figure><figure data-r="1.000"><img src="assets/img/plan-circulation.webp" width="280" height="280" alt="Circulation plan of the booth" loading="lazy"><figcaption data-ar="مسقط الحركة">Circulation plan</figcaption></figure><figure data-r="1.503"><img src="assets/img/booth-sheet.webp" width="511" height="340" alt="Technical sheet of the booth" loading="lazy"><figcaption data-ar="اللوحة التنفيذية">Technical sheet</figcaption></figure></div>
+    <p class="cv-link"><a href="https://momento360.com/e/u/990be923242b43f592c34ebd269a2125?heading=0&amp;pitch=0&amp;field-of-view=75&amp;size=medium&amp;display-plan=true" target="_blank" rel="noopener noreferrer" data-ar="عرض بزاوية 360 درجة">360-degree presentation</a></p>
+  </article>
+  <article>
+    <h3 data-ar="متجر زارا للملابس الرجالية">Zara Menswear Store</h3>
+    <p class="cv-meta" data-ar="مقرر التصميم الداخلي التجاري">Commercial Interior Design course</p>
+    <ul>
+      <li data-ar="تصميم متجر رجالي معاصر مستوحى من الأسلوب العضوي وفلسفة وابي سابي، مع الحفاظ على هوية العلامة.">Designed a contemporary menswear store informed by organic form and wabi-sabi, while keeping the brand’s visual identity.</li>
+      <li data-ar="تنظيم الفراغ حول منصتي عرض منحنيتين وطاولات عرض في المنتصف وغرف قياس خلف حائط متموّج.">Organised the floor around two curved display platforms, central display tables and fitting rooms behind a scalloped wall.</li>
+      <li data-ar="إعداد المساقط الأفقية وأربعة قطاعات ولوحة خامات ولوحة إلهام وثلاثة مناظير داخلية.">Produced floor plans, four sections, a material selection, a mood board and three interior perspectives.</li>
+    </ul>
+    <div class="cv-figs"><figure data-r="1.812"><img src="assets/img/zara-1.webp" width="560" height="309" alt="Render of the store interior" loading="lazy"><figcaption data-ar="المنظور الداخلي">Interior perspective</figcaption></figure><figure data-r="0.636"><img src="assets/img/zara-plan.webp" width="194" height="305" alt="Rendered floor plan of the store" loading="lazy"><figcaption data-ar="المسقط الأفقي">Floor plan</figcaption></figure><figure data-r="1.811"><img src="assets/img/zara-2.webp" width="556" height="307" alt="Render towards the fitting rooms and entrance" loading="lazy"><figcaption data-ar="غرف القياس والمدخل">Fitting rooms and entrance</figcaption></figure></div>
+  </article>
+  <article>
+    <h3 data-ar="مطبخ بأسلوب وابي سابي">Wabi-Sabi Kitchen</h3>
+    <p class="cv-meta" data-ar="مقرر تصميم المطابخ">Kitchen Design course</p>
+    <ul>
+      <li data-ar="تصميم مطبخ على شكل حرف U ببار ذي طرف دائري لثلاثة أشخاص، بدرجتين من الخشب وسطح حجري فاتح.">Designed a U-shaped kitchen with a round-ended bar for three, in two wood finishes with a pale stone worktop.</li>
+      <li data-ar="تحديد الإكسسوارات المناسبة: شتر خشبي للأركان المنحنية، ووحدات سحب، ورف تجفيف، ومفصلات مخفية.">Specified the fittings: tambour shutters for the curved corners, pull-out storage, a dish rack and concealed hinges.</li>
+      <li data-ar="إعداد المساقط الأفقية وأربعة قطاعات وثلاثة مناظير علوية.">Produced floor plans, four rendered sections and three cutaway perspectives.</li>
+    </ul>
+    <div class="cv-figs"><figure data-r="1.356"><img src="assets/img/kitchen-front.webp" width="430" height="317" alt="Rendered section of the hob wall and bar" loading="lazy"><figcaption data-ar="قطاع حائط الموقد">Section, hob wall</figcaption></figure><figure data-r="0.980"><img src="assets/img/kitchen-plan.webp" width="336" height="343" alt="Rendered floor plan of the kitchen" loading="lazy"><figcaption data-ar="المسقط الأفقي">Floor plan</figcaption></figure><figure data-r="1.009"><img src="assets/img/kitchen-2.webp" width="545" height="540" alt="Cutaway perspective of the kitchen" loading="lazy"><figcaption data-ar="منظور علوي">Cutaway perspective</figcaption></figure></div>
+  </article>
+  </div></section>
 
-      <!-- MAIN CONTENT -->
-      <main class="main-content" id="main-content" role="main" tabindex="-1">
-        <!-- HERO -->
-        <section class="panel hero-panel reveal" style="position: relative">
-          <div class="hero-system-bar">LANDING PAGE</div>
-          <h1 class="hero-title">Ahmed Saeed</h1>
-          <p class="hero-subtitle">
-            Third-year student at <span>Innovation University</span>
-          </p>
-          <p class="hero-description">
-            Building visual work that feels honest, useful, and intentional.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects-sec">View Missions</a>
-            <a class="btn btn-secondary" href="#contact-sec">Scan / Connect</a>
-          </div>
-        </section>
+<section class="cv-sec" id="cv-training"><h2 data-ar="التدريب والشهادات">Training and certificates</h2>
+  <div><dl class="cv-rows">
+    <dt data-ar="مايو 2026">May 2026</dt><dd><b data-ar="مصنع كوتشينا">Cucina Factory</b><span data-ar="تدريب عملي على تصنيع الأثاث والمطابخ">Practical training in furniture and kitchen manufacturing</span></dd>
+    <dt data-ar="سبتمبر 2025">September 2025</dt><dd><b data-ar="مركز تدريب كناوف، القاهرة">Knauf Training Center, Cairo</b><span data-ar="الأسقف المستوية والمصممة، والقواطيع المعدنية، وتجاليد وتبطين الحوائط">Flat and designed ceilings, metal stud partitions, cladding and wall lining</span></dd>
+    <dt data-ar="أغسطس 2025">August 2025</dt><dd><b data-ar="معهد تكنولوجيا المعلومات (ITI)">Information Technology Institute (ITI)</b><span data-ar="النمذجة ثلاثية الأبعاد للتصميم الداخلي، 60 ساعة">3D Modeling for Interior Design, 60 hours</span></dd>
+    <dt data-ar="يوليو 2025">July 2025</dt><dd><b data-ar="معهد تكنولوجيا المعلومات (ITI)">Information Technology Institute (ITI)</b><span data-ar="أساسيات تصميم الأثاث، 30 ساعة">Furniture Design Fundamentals, 30 hours</span></dd>
+  </dl></div></section>
 
-        <!-- ABOUT -->
-        <section id="about-sec" class="panel reveal">
-          <div class="retro-titlebar">
-            <div class="retro-btns">
-              <span class="retro-btn c"></span><span class="retro-btn m"></span
-              ><span class="retro-btn x"></span>
-            </div>
-            <div class="retro-title">PLAYER 01 / ABOUT_SAEED.exe</div>
-            <div></div>
-          </div>
-          <div class="retro-body">
-            <div class="section-heading">
-              <p class="eyebrow">PLAYER 01 / ABOUT</p>
-              <h2>About Saeed</h2>
-            </div>
-            <div class="dialogue-box">
-              <div class="dialogue-portrait"></div>
-              <div class="dialogue-name">SAEED.EXE</div>
-              <p class="dialogue-text" id="about-text"></p>
-              <span class="dialogue-advance">▼ MORE</span>
-            </div>
-          </div>
-        </section>
+<section class="cv-sec" id="cv-skills"><h2 data-ar="المهارات">Skills</h2>
+  <div><dl class="cv-rows">
+    <dt data-ar="البرامج">Software</dt><dd><span data-ar="3ds Max و AutoCAD وأدوات الذكاء الاصطناعي (متقدم)، و Blender و Revit (متوسط)">3ds Max, AutoCAD and AI tools (proficient), Blender and Revit (working knowledge)</span></dd>
+    <dt data-ar="التصميم">Design</dt><dd><span data-ar="تنظيم الفراغ، والمساقط والقطاعات، واختيار الخامات، والنمذجة والإظهار ثلاثي الأبعاد، وجداول الأثاث">Space planning, plans and sections, material selection, 3D modeling and rendering, furniture schedules</span></dd>
+    <dt data-ar="اللغات">Languages</dt><dd><span data-ar="العربية والإنجليزية">Arabic, English</span></dd>
+  </dl></div></section>
 
-        <!-- SKILLS LOADOUT -->
-        <section id="skills-sec" class="panel reveal">
-          <div class="retro-titlebar">
-            <div class="retro-btns">
-              <span class="retro-btn c"></span><span class="retro-btn m"></span
-              ><span class="retro-btn x"></span>
-            </div>
-            <div class="retro-title">SKILLS CARD / LOADOUT.exe</div>
-            <div></div>
-          </div>
-          <div class="skills-section-wrap">
-            <div class="section-heading">
-              <p class="eyebrow">PLAYER STATS / SKILLS &amp; PASSIONS</p>
-              <h2>Skills Loadout</h2>
-            </div>
-            <div class="skills-loadout">
-              <div class="skills-char">
-                <div class="skills-char-sprite"></div>
-                <span class="skills-char-label">PLAYER 01<br />SAEED</span>
-              </div>
-              <div class="skills-content">
-                <div class="skills-header">
-                  <span class="skills-title">&#9876; SKILLS CARD</span>
-                  <span class="xp-badge">XP: <svg class="pixel-inf-svg" viewBox="0 0 16 8" aria-hidden="true"><path d="M2,0 h4 v2 h-4 z M10,0 h4 v2 h-4 z M0,2 h2 v4 h-2 z M14,2 h2 v4 h-2 z M2,6 h4 v2 h-4 z M10,6 h4 v2 h-4 z M6,2 h4 v4 h-4 z" fill="var(--gold)" shape-rendering="crispEdges"/></svg></span>
-                </div>
-                <!-- WEAPONS / TOOLS -->
-                <div class="skills-weapons reveal-stagger">
-                  <div class="weapon-item">
-                    <span class="weapon-name">3DS Max</span>
-                    <div class="weapon-pips">
-                      <span class="weapon-pip filled"></span
-                      ><span class="weapon-pip filled"></span
-                      ><span class="weapon-pip filled"></span
-                      ><span class="weapon-pip filled"></span
-                      ><span class="weapon-pip empty"></span>
-                    </div>
-                    <span class="weapon-level">LVL 4</span>
-                  </div>
-                  <div class="weapon-item">
-                    <span class="weapon-name">AutoCAD</span>
-                    <div class="weapon-pips">
-                      <span class="weapon-pip filled"></span
-                      ><span class="weapon-pip filled"></span
-                      ><span class="weapon-pip filled"></span
-                      ><span class="weapon-pip filled"></span
-                      ><span class="weapon-pip empty"></span>
-                    </div>
-                    <span class="weapon-level">LVL 4</span>
-                  </div>
-                  <div class="weapon-item">
-                    <span class="weapon-name">AI Learning</span>
-                    <div class="weapon-pips">
-                      <span class="weapon-pip filled"></span
-                      ><span class="weapon-pip filled"></span
-                      ><span class="weapon-pip filled"></span
-                      ><span class="weapon-pip empty"></span
-                      ><span class="weapon-pip empty"></span>
-                    </div>
-                    <span class="weapon-level">LVL 3</span>
-                  </div>
-                  <div class="weapon-item">
-                    <span class="weapon-name">Blender</span>
-                    <div class="weapon-pips">
-                      <span class="weapon-pip filled"></span
-                      ><span class="weapon-pip filled"></span
-                      ><span class="weapon-pip empty"></span
-                      ><span class="weapon-pip empty"></span
-                      ><span class="weapon-pip empty"></span>
-                    </div>
-                    <span class="weapon-level">LVL 2</span>
-                  </div>
-                </div>
-                <div class="skills-divider"></div>
-                <!-- PASSIONS / HEARTS -->
-                <div
-                  class="skills-passions reveal-stagger"
-                  id="preview-passions"
-                >
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+<section class="cv-sec" id="cv-copies"><h2 data-ar="صور الشهادات">Certificate copies</h2>
+  <div class="cv-figs copies"><figure data-r="1.455"><img src="assets/img/cert-cucina.webp" width="1100" height="756" alt="Cucina factory certificate" loading="lazy"><figcaption data-ar="كوتشينا">Cucina</figcaption></figure><figure data-r="1.469"><img src="assets/img/cert-knauf.webp" width="1100" height="749" alt="Knauf certificate" loading="lazy"><figcaption data-ar="كناوف">Knauf</figcaption></figure><figure data-r="0.704"><img src="assets/img/cert-iti-3d.webp" width="774" height="1100" alt="ITI 3D modeling certificate" loading="lazy"><figcaption data-ar="ITI، النمذجة">ITI, 3D modeling</figcaption></figure><figure data-r="0.715"><img src="assets/img/cert-iti-furniture.webp" width="786" height="1100" alt="ITI furniture design certificate" loading="lazy"><figcaption data-ar="ITI، الأثاث">ITI, furniture</figcaption></figure></div></section>
+</main>
+<footer class="cv-foot cv-in"><p data-ar="مشاريع أكاديمية بجامعة الابتكار. زارا والعبد موضوعان للدراسة، وليسا تكليفًا من الشركتين.">Academic projects completed at Innovation University. Zara and El Abd are study subjects and did not commission the work.</p></footer>
+</div>
 
-        <!-- PHILOSOPHY -->
-        <section id="philosophy-sec" class="panel reveal">
-          <div class="retro-titlebar">
-            <div class="retro-btns">
-              <span class="retro-btn c"></span><span class="retro-btn m"></span
-              ><span class="retro-btn x"></span>
-            </div>
-            <div class="retro-title">CORE CODE / PHILOSOPHY.ini</div>
-            <div></div>
-          </div>
-          <div class="retro-body">
-            <div class="section-heading">
-              <p class="eyebrow">CORE CODE / PHILOSOPHY</p>
-              <h2>Design Philosophy</h2>
-            </div>
-            <div class="quote-card">
-              <div class="quote-mark">"</div>
-              <p class="quote-text" id="philosophy-text"></p>
-            </div>
-          </div>
-        </section>
-
-        <!-- PROJECTS — LEVEL MAP -->
-        <section
-          id="projects-sec"
-          class="panel reveal"
-          style="padding: 1.75rem"
-        >
-          <div class="section-heading">
-            <p class="eyebrow">MISSION LOG / SELECTED PROJECTS</p>
-            <h2>Selected Projects</h2>
-          </div>
-          <div class="level-map reveal-stagger">
-            <div class="level-path"></div>
-
-            <div class="level-node left">
-              <div class="level-card" onclick="playPixelSound('select')">
-                <div class="level-label">01 / BRAND</div>
-                <div class="level-title">ZARA</div>
-                <p class="level-summary">Menswear identity system.</p>
-                <div class="level-role">IDENTITY</div>
-                <div class="progress-list">
-                  <div class="progress-row">
-                    <span class="progress-label">SCORE</span>
-                    <div class="progress-bar-bg">
-                      <div class="progress-fill" style="width: 87%"></div>
-                    </div>
-                    <span class="progress-pct">87</span>
-                  </div>
-                </div>
-                <a class="goto-project-btn" href="#project-zara"
-                  >▶ VIEW FULL MISSION FILE ↓</a
-                >
-              </div>
-              <div class="level-icon"><div class="level-badge">L1</div></div>
-              <div class="level-empty"></div>
-            </div>
-
-            <div class="level-node right">
-              <div class="level-empty"></div>
-              <div class="level-icon"><div class="level-badge">L2</div></div>
-              <div class="level-card" onclick="playPixelSound('select')">
-                <div class="level-label">02 / INTERIOR</div>
-                <div class="level-title">WABI-SABI KITCHEN</div>
-                <p class="level-summary">Organic warmth &amp; textures.</p>
-                <div class="level-role">INTERIOR</div>
-                <div class="progress-list">
-                  <div class="progress-row">
-                    <span class="progress-label">SCORE</span>
-                    <div class="progress-bar-bg">
-                      <div class="progress-fill" style="width: 90%"></div>
-                    </div>
-                    <span class="progress-pct">90</span>
-                  </div>
-                </div>
-                <a class="goto-project-btn" href="#project-wabisabi"
-                  >▶ VIEW FULL MISSION FILE ↓</a
-                >
-              </div>
-            </div>
-
-            <div class="level-node left">
-              <div class="level-card" onclick="playPixelSound('select')">
-                <div class="level-label">03 / SPATIAL</div>
-                <div class="level-title">EL ABD BOOTH</div>
-                <p class="level-summary">360° exhibition concept.</p>
-                <div class="level-role">EXHIBITION</div>
-                <div class="progress-list">
-                  <div class="progress-row">
-                    <span class="progress-label">SCORE</span>
-                    <div class="progress-bar-bg">
-                      <div class="progress-fill" style="width: 95%"></div>
-                    </div>
-                    <span class="progress-pct">95</span>
-                  </div>
-                </div>
-                <a class="goto-project-btn" href="#project-elabd"
-                  >▶ VIEW FULL MISSION FILE ↓</a
-                >
-              </div>
-              <div class="level-icon"><div class="level-badge">L3</div></div>
-              <div class="level-empty"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ═══════════ FULL PROJECT PAGES ═══════════ -->
-
-        <!-- PROJECT 01: Zara -->
-        <section id="project-zara" class="project-page reveal">
-          <div class="project-page-titlebar">
-            <div class="retro-btns">
-              <span class="retro-btn c"></span><span class="retro-btn m"></span
-              ><span class="retro-btn x"></span>
-            </div>
-            <div class="project-page-title-text">
-              MISSION FILE 01 — ZARA MENSWEAR REBRAND
-            </div>
-            <div
-              style="font-family: var(--silk); font-size: 0.62rem; color: #000"
-            >
-              LVL 01
-            </div>
-          </div>
-          <div class="project-page-body">
-            <div class="proj-level-tag">LEVEL 01 — BRAND IDENTITY</div>
-            <div class="proj-title">Zara Menswear Rebrand</div>
-            <div class="proj-role">Brand direction / visual identity</div>
-
-            <div class="proj-banner banner-tall">
-              <img
-                src="./assets/zara-banner.png"
-                alt="Zara Banner"
-                loading="lazy"
-                decoding="async"
-                width="1250"
-                height="2499"
-              />
-            </div>
-            <hr class="proj-divider" />
-            <div class="proj-section-label">// MISSION BRIEF</div>
-            <p class="proj-summary">
-              A retail identity rebrand focused on bold visual presence, refined positioning, and modern menswear character.
-            </p>
-
-            <div class="proj-section-label">// COMPLETION STATS</div>
-            <div class="proj-stats">
-              <div class="proj-stat-row">
-                <span class="proj-stat-label">Design Level:</span>
-                <div class="proj-stat-bar">
-                  <div
-                    class="proj-stat-fill"
-                    style="width: 92%; background: var(--purple-400)"
-                  ></div>
-                </div>
-                <span class="proj-stat-pct">92%</span>
-              </div>
-              <div class="proj-stat-row">
-                <span class="proj-stat-label">Render Magic:</span>
-                <div class="proj-stat-bar">
-                  <div
-                    class="proj-stat-fill"
-                    style="width: 88%; background: var(--gold)"
-                  ></div>
-                </div>
-                <span class="proj-stat-pct">88%</span>
-              </div>
-              <div class="proj-stat-row">
-                <span class="proj-stat-label">Brand Impact:</span>
-                <div class="proj-stat-bar">
-                  <div
-                    class="proj-stat-fill"
-                    style="width: 95%; background: var(--green)"
-                  ></div>
-                </div>
-                <span class="proj-stat-pct">95%</span>
-              </div>
-            </div>
-            <!-- NAV FOOTER P1 -->
-            <div class="proj-nav-footer">
-              <button
-                class="proj-nav-btn return"
-                onclick="returnToMap('zara')"
-              >
-                ⬆ RETURN TO MAP
-              </button>
-              <button
-                class="proj-nav-btn next"
-                onclick="goToProject('wabisabi','zara')"
-              >
-                NEXT MISSION ▶
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- PROJECT 02: Wabi-Sabi -->
-        <section id="project-wabisabi" class="project-page reveal">
-          <div class="project-page-titlebar">
-            <div class="retro-btns">
-              <span class="retro-btn c"></span><span class="retro-btn m"></span
-              ><span class="retro-btn x"></span>
-            </div>
-            <div class="project-page-title-text">
-              MISSION FILE 02 — WABI-SABI STYLE KITCHEN
-            </div>
-            <div
-              style="font-family: var(--silk); font-size: 0.62rem; color: #000"
-            >
-              LVL 02
-            </div>
-          </div>
-          <div class="project-page-body">
-            <div class="proj-level-tag">LEVEL 02 — INTERIOR DESIGN</div>
-            <div class="proj-title">Wabi-Sabi Style Kitchen</div>
-            <div class="proj-role">Concept design / spatial mood</div>
-
-            <div class="proj-banner banner-kitchen">
-              <img
-                src="./assets/kitchen-banner.png"
-                alt="WabiSabi Kitchen Banner"
-                loading="lazy"
-                decoding="async"
-                width="1750"
-                height="2500"
-              />
-            </div>
-            <hr class="proj-divider" />
-            <div class="proj-section-label">// MISSION BRIEF</div>
-            <p class="proj-summary">
-              An interior concept balancing natural materials, calm textures, and minimal spatial atmosphere.
-            </p>
-
-            <div class="proj-section-label">// COMPLETION STATS</div>
-            <div class="proj-stats">
-              <div class="proj-stat-row">
-                <span class="proj-stat-label">Design Level:</span>
-                <div class="proj-stat-bar">
-                  <div
-                    class="proj-stat-fill"
-                    style="width: 90%; background: var(--purple-400)"
-                  ></div>
-                </div>
-                <span class="proj-stat-pct">90%</span>
-              </div>
-              <div class="proj-stat-row">
-                <span class="proj-stat-label">Atmosphere:</span>
-                <div class="proj-stat-bar">
-                  <div
-                    class="proj-stat-fill"
-                    style="width: 96%; background: var(--green)"
-                  ></div>
-                </div>
-                <span class="proj-stat-pct">96%</span>
-              </div>
-              <div class="proj-stat-row">
-                <span class="proj-stat-label">Material Study:</span>
-                <div class="proj-stat-bar">
-                  <div
-                    class="proj-stat-fill"
-                    style="width: 88%; background: var(--gold)"
-                  ></div>
-                </div>
-                <span class="proj-stat-pct">88%</span>
-              </div>
-            </div>
-            <!-- NAV FOOTER P2 -->
-            <div class="proj-nav-footer">
-              <button
-                class="proj-nav-btn prev"
-                onclick="goToProject('zara',null)"
-              >
-                ◀ PREV MISSION
-              </button>
-              <button
-                class="proj-nav-btn return"
-                onclick="returnToMap('wabisabi')"
-              >
-                ⬆ RETURN TO MAP
-              </button>
-              <button
-                class="proj-nav-btn next"
-                onclick="goToProject('elabd','wabisabi')"
-              >
-                NEXT MISSION ▶
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- PROJECT 03: El Abd Booth -->
-        <section id="project-elabd" class="project-page reveal">
-          <div class="project-page-titlebar">
-            <div class="retro-btns">
-              <span class="retro-btn c"></span><span class="retro-btn m"></span
-              ><span class="retro-btn x"></span>
-            </div>
-            <div class="project-page-title-text">
-              MISSION FILE 03 — EL ABD BOOTH CONCEPT
-            </div>
-            <div
-              style="font-family: var(--silk); font-size: 0.62rem; color: #000"
-            >
-              LVL 03
-            </div>
-          </div>
-          <div class="project-page-body">
-            <div class="proj-level-tag">LEVEL 03 — SPATIAL EXPERIENCE</div>
-            <div class="proj-title">El Abd Booth Concept</div>
-            <div class="proj-role">Personal concept / booth experience</div>
-
-            <div class="proj-banner banner-booth">
-              <img
-                src="./assets/booth-banner.jpg"
-                alt="El Abd Booth Banner"
-                loading="lazy"
-                decoding="async"
-                width="2000"
-                height="4000"
-              />
-            </div>
-            <hr class="proj-divider" />
-            <div class="proj-section-label">// MISSION BRIEF</div>
-            <p class="proj-summary">
-              A 360° exhibition booth concept designed for optimal visitor flow and branded spatial experience.
-            </p>
-
-            <div class="proj-section-label">// 360° BOOTH EXPERIENCE</div>
-            <div class="proj-360-viewer">
-              <iframe
-                src="https://momento360.com/e/u/990be923242b43f592c34ebd269a2125?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=0&pitch=0&field-of-view=75&size=medium&display-plan=true"
-                title="El Abd Booth — 360° Virtual Tour"
-                width="100%"
-                height="100%"
-                allowfullscreen="allowfullscreen"
-                allow="fullscreen"
-                referrerpolicy="no-referrer"
-                sandbox="allow-scripts allow-same-origin"
-                loading="lazy"
-                style="position: absolute; inset: 0; border: none"
-              ></iframe>
-            </div>
-
-            <div class="proj-section-label">// COMPLETION STATS</div>
-            <div class="proj-stats">
-              <div class="proj-stat-row">
-                <span class="proj-stat-label">Concept Score:</span>
-                <div class="proj-stat-bar">
-                  <div
-                    class="proj-stat-fill"
-                    style="width: 96%; background: var(--gold)"
-                  ></div>
-                </div>
-                <span class="proj-stat-pct">96%</span>
-              </div>
-              <div class="proj-stat-row">
-                <span class="proj-stat-label">Spatial Experience:</span>
-                <div class="proj-stat-bar">
-                  <div
-                    class="proj-stat-fill"
-                    style="width: 92%; background: var(--purple-400)"
-                  ></div>
-                </div>
-                <span class="proj-stat-pct">92%</span>
-              </div>
-              <div class="proj-stat-row">
-                <span class="proj-stat-label">Presentation:</span>
-                <div class="proj-stat-bar">
-                  <div
-                    class="proj-stat-fill"
-                    style="width: 90%; background: var(--green)"
-                  ></div>
-                </div>
-                <span class="proj-stat-pct">90%</span>
-              </div>
-            </div>
-            <!-- NAV FOOTER P3 -->
-            <div class="proj-nav-footer">
-              <button
-                class="proj-nav-btn prev"
-                onclick="goToProject('wabisabi',null)"
-              >
-                ◀ PREV MISSION
-              </button>
-              <button
-                class="proj-nav-btn return"
-                onclick="goToProject('wabisabi',null)"
-              >
-                ◀ RETURN TO LEVEL MAP
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- CERTIFICATES / ACHIEVEMENTS -->
-        <section id="certs-sec" class="panel reveal">
-          <div class="retro-titlebar">
-            <div class="retro-btns">
-              <span class="retro-btn c"></span><span class="retro-btn m"></span
-              ><span class="retro-btn x"></span>
-            </div>
-            <div class="retro-title">ACHIEVEMENTS / CERTIFICATES.exe</div>
-            <div></div>
-          </div>
-          <div class="retro-body">
-            <div class="section-heading">
-              <p class="eyebrow">PLAYER ACHIEVEMENTS / CERTIFICATES</p>
-              <h2>Certificates &amp; Training</h2>
-            </div>
-            <div class="certs-grid reveal-stagger">
-              <div
-                class="cert-card"
-                tabindex="0"
-                role="button"
-                data-cert="cucina"
-                aria-label="View Cucina Factory Training certificate"
-              >
-                <div class="cert-img-wrap">
-                  <picture>
-                    <source
-                      srcset="./assets/cert-cucina.webp"
-                      type="image/webp"
-                    />
-                    <img
-                      src="./assets/cert-cucina.jpg"
-                      alt="Cucina Factory Training Certificate"
-                      loading="lazy"
-                      decoding="async"
-                      width="4686"
-                      height="3220"
-                    />
-                  </picture>
-                </div>
-                <div class="cert-info">
-                  <div class="cert-name">Cucina Factory Training</div>
-                  <div class="cert-detail">
-                    Furniture & Kitchen Manufacturing — May 2026
-                  </div>
-                </div>
-              </div>
-              <div
-                class="cert-card"
-                tabindex="0"
-                role="button"
-                data-cert="knauf"
-                aria-label="View Knauf Training Center certificate"
-              >
-                <div class="cert-img-wrap">
-                  <picture>
-                    <source
-                      srcset="./assets/cert-knauf.webp"
-                      type="image/webp"
-                    />
-                    <img
-                      src="./assets/cert-knauf.jpg"
-                      alt="Knauf Training Certificate"
-                      loading="lazy"
-                      decoding="async"
-                      width="4176"
-                      height="5932"
-                    />
-                  </picture>
-                </div>
-                <div class="cert-info">
-                  <div class="cert-name">Knauf Training Center</div>
-                  <div class="cert-detail">
-                    Ceilings, Partitions & Wall Systems — Sep 2025
-                  </div>
-                </div>
-              </div>
-              <div
-                class="cert-card"
-                tabindex="0"
-                role="button"
-                data-cert="iti1"
-                aria-label="View ITI 3D Modeling certificate"
-              >
-                <div class="cert-img-wrap">
-                  <picture>
-                    <source
-                      srcset="./assets/cert-iti-1.webp"
-                      type="image/webp"
-                    />
-                    <img
-                      src="./assets/cert-iti-1.jpg"
-                      alt="ITI 3D Modeling Certificate"
-                      loading="lazy"
-                      decoding="async"
-                      width="4052"
-                      height="5672"
-                    />
-                  </picture>
-                </div>
-                <div class="cert-info">
-                  <div class="cert-name">
-                    ITI — 3D Modeling for Interior Design
-                  </div>
-                  <div class="cert-detail">
-                    60 Hours Intensive Course — Aug 2025
-                  </div>
-                </div>
-              </div>
-              <div
-                class="cert-card"
-                tabindex="0"
-                role="button"
-                data-cert="iti2"
-                aria-label="View ITI Advanced Training certificate"
-              >
-                <div class="cert-img-wrap">
-                  <picture>
-                    <source
-                      srcset="./assets/cert-iti-2.webp"
-                      type="image/webp"
-                    />
-                    <img
-                      src="./assets/cert-iti-2.jpg"
-                      alt="ITI Certificate"
-                      loading="lazy"
-                      decoding="async"
-                      width="4766"
-                      height="3244"
-                    />
-                  </picture>
-                </div>
-                <div class="cert-info">
-                  <div class="cert-name">ITI — Advanced Training</div>
-                  <div class="cert-detail">
-                    Information Technology Institute
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact-sec" class="panel reveal">
-          <div class="retro-titlebar">
-            <div class="retro-btns">
-              <span class="retro-btn c"></span><span class="retro-btn m"></span
-              ><span class="retro-btn x"></span>
-            </div>
-            <div class="retro-title">PORTAL / CONTACT.exe</div>
-            <div></div>
-          </div>
-          <div class="retro-body contact-card">
-            <div class="section-heading">
-              <p class="eyebrow">PORTAL / CONTACT & SOCIALS</p>
-              <h2>Scan, Open, Connect</h2>
-            </div>
-            <div class="social-grid reveal-stagger">
-              <a
-                class="social-item"
-                href="https://www.instagram.com/ahmed_saeed2_0"
-                target="_blank"
-              >
-                <div class="social-icon-box">
-                  <svg
-                    viewBox="0 0 16 16"
-                    fill="var(--gold)"
-                    style="width: 18px; height: 18px"
-                    shape-rendering="crispEdges"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <rect x="2" y="2" width="12" height="2" />
-                    <rect x="2" y="12" width="12" height="2" />
-                    <rect x="2" y="4" width="2" height="8" />
-                    <rect x="12" y="4" width="2" height="8" />
-                    <rect x="6" y="5" width="4" height="2" />
-                    <rect x="6" y="9" width="4" height="2" />
-                    <rect x="5" y="6" width="2" height="3" />
-                    <rect x="9" y="6" width="2" height="3" />
-                    <rect x="10" y="4" width="2" height="2" />
-                  </svg>
-                </div>
-                <span class="social-name">Instagram</span>
-              </a>
-              <a
-                class="social-item"
-                href="https://www.behance.net/ahmedsaeed375"
-                target="_blank"
-              >
-                <div class="social-icon-box">
-                  <svg
-                    viewBox="0 0 16 16"
-                    fill="var(--gold)"
-                    style="width: 18px; height: 18px"
-                    shape-rendering="crispEdges"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <rect x="1" y="3" width="3" height="11" />
-                    <rect x="4" y="3" width="4" height="2" />
-                    <rect x="7" y="5" width="2" height="2" />
-                    <rect x="4" y="7" width="4" height="2" />
-                    <rect x="7" y="9" width="2" height="3" />
-                    <rect x="4" y="12" width="4" height="2" />
-                    <rect x="11" y="6" width="4" height="2" />
-                    <rect x="10" y="8" width="2" height="4" />
-                    <rect x="11" y="12" width="4" height="2" />
-                    <rect x="14" y="10" width="2" height="2" />
-                    <rect x="14" y="8" width="2" height="2" />
-                    <rect x="11" y="9" width="3" height="2" />
-                  </svg>
-                </div>
-                <span class="social-name">Behance</span>
-              </a>
-              <a
-                class="social-item"
-                href="https://www.linkedin.com/in/ahmed-saeed-682673338"
-                target="_blank"
-              >
-                <div class="social-icon-box">
-                  <svg
-                    viewBox="0 0 16 16"
-                    fill="var(--gold)"
-                    style="width: 18px; height: 18px"
-                    shape-rendering="crispEdges"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <rect x="2" y="2" width="3" height="3" />
-                    <rect x="2" y="6" width="3" height="8" />
-                    <rect x="6" y="6" width="3" height="8" />
-                    <rect x="9" y="6" width="3" height="2" />
-                    <rect x="12" y="7" width="2" height="2" />
-                    <rect x="12" y="9" width="3" height="5" />
-                  </svg>
-                </div>
-                <span class="social-name">LinkedIn</span>
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-
-    <!-- END PLAY MODE — Formal mode begins here -->
-
-    <main id="formal-content" class="formal-content" role="main" tabindex="-1">
-      <section id="formal-hero" class="formal-hero formal-section">
-        <div class="formal-container">
-          <div class="formal-hero-grid">
-            <div>
-              <p class="formal-eyebrow" data-i18n="hero.eyebrow">
-                Formal portfolio / design student
-              </p>
-              <h1 class="formal-name" data-i18n="hero.name">Ahmed Saeed</h1>
-              <p class="formal-lead" data-i18n="hero.title">
-                A calm, professional portfolio built for real opportunities.
-              </p>
-              <p class="formal-sub" data-i18n="hero.copy">
-                Third-year design student at Innovation University, focused on
-                brand identity, interior spaces, and spatial experience projects
-                with a clear visual direction.
-              </p>
-              <div class="formal-cta-row">
-                <a
-                  class="formal-btn-primary"
-                  href="#formal-projects"
-                  data-i18n="hero.cta.primary"
-                  >View selected work</a
-                >
-                <a
-                  class="formal-btn-secondary"
-                  href="#formal-contact"
-                  data-i18n="hero.cta.secondary"
-                  >Get in touch</a
-                >
-              </div>
-              <div class="formal-kicker-grid">
-                <div class="formal-kicker-card">
-                  <span
-                    class="formal-kicker-label"
-                    data-i18n="hero.kicker.1.label"
-                    >Focus</span
-                  >
-                  <span
-                    class="formal-kicker-value"
-                    data-i18n="hero.kicker.1.value"
-                    >Brand, interior, and spatial design</span
-                  >
-                </div>
-                <div class="formal-kicker-card">
-                  <span
-                    class="formal-kicker-label"
-                    data-i18n="hero.kicker.2.label"
-                    >Status</span
-                  >
-                  <span
-                    class="formal-kicker-value"
-                    data-i18n="hero.kicker.2.value"
-                    >Open to internships and selective freelance briefs</span
-                  >
-                </div>
-                <div class="formal-kicker-card">
-                  <span
-                    class="formal-kicker-label"
-                    data-i18n="hero.kicker.3.label"
-                    >Base</span
-                  >
-                  <span
-                    class="formal-kicker-value"
-                    data-i18n="hero.kicker.3.value"
-                    >Egypt / Innovation University</span
-                  >
-                </div>
-              </div>
-            </div>
-            <aside class="formal-aside-card" aria-label="Profile overview">
-              <div class="formal-aside-inner">
-                <span class="formal-aside-badge" data-i18n="hero.badge"
-                  >Available now</span
-                >
-                <h2 class="formal-aside-title" data-i18n="hero.aside.title">
-                  Creative discipline with presentation clarity.
-                </h2>
-                <p class="formal-aside-copy" data-i18n="hero.aside.copy">
-                  A structured overview of selected design work, core
-                  competencies, and technical background.
-                </p>
-                <div class="formal-fact-list">
-                  <div class="formal-fact-row">
-                    <span
-                      class="formal-fact-label"
-                      data-i18n="hero.fact.1.label"
-                      >University</span
-                    >
-                    <span
-                      class="formal-fact-value"
-                      data-i18n="hero.fact.1.value"
-                      >Innovation University</span
-                    >
-                  </div>
-                  <div class="formal-fact-row">
-                    <span
-                      class="formal-fact-label"
-                      data-i18n="hero.fact.2.label"
-                      >Current year</span
-                    >
-                    <span
-                      class="formal-fact-value"
-                      data-i18n="hero.fact.2.value"
-                      >Year 03 / 04</span
-                    >
-                  </div>
-                  <div class="formal-fact-row">
-                    <span
-                      class="formal-fact-label"
-                      data-i18n="hero.fact.3.label"
-                      >Languages</span
-                    >
-                    <span
-                      class="formal-fact-value"
-                      data-i18n="hero.fact.3.value"
-                      >Arabic / English</span
-                    >
-                  </div>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section id="formal-profile" class="formal-section formal-section-alt">
-        <div class="formal-container">
-          <p class="formal-eyebrow" data-i18n="profile.eyebrow">
-            Profile / point of view
-          </p>
-          <h2 class="formal-section-title" data-i18n="profile.title">
-            A young designer building work that feels intentional, useful, and
-            well presented.
-          </h2>
-          <p class="formal-section-intro" data-i18n="profile.intro">
-            The goal of this portfolio is simple: show range, show discipline,
-            and make it easy to understand how I think across brand, interior,
-            and experiential work.
-          </p>
-          <div class="formal-profile-grid">
-            <article class="formal-panel formal-prose">
-              <h3 class="formal-panel-title" data-i18n="profile.panel.1.title">
-                How I work
-              </h3>
-              <p data-i18n="profile.panel.1.p1">
-                I like design that communicates fast but still leaves a strong
-                impression. I pay attention to hierarchy, atmosphere, and
-                whether the final result feels honest to the concept behind it.
-              </p>
-              <p data-i18n="profile.panel.1.p2">
-                My current practice moves between brand identity, interior
-                design, and spatial experiences. That mix helps me think both in
-                2D systems and in physical environments.
-              </p>
-              <p data-i18n="profile.panel.1.p3">
-                I continuously refine presentation standards, 3D modeling
-                accuracy, and execution precision.
-              </p>
-            </article>
-            <article class="formal-panel formal-quote">
-              <span class="formal-quote-mark">"</span>
-              <p class="formal-quote-copy" data-i18n="profile.quote.copy">
-                I want the work to feel composed, memorable, and clear enough
-                that the idea is understood before it needs explanation.
-              </p>
-              <span class="formal-quote-sign" data-i18n="profile.quote.sign"
-                >Ahmed Saeed / personal approach</span
-              >
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="formal-projects" class="formal-section">
-        <div class="formal-container">
-          <p class="formal-eyebrow" data-i18n="projects.eyebrow">
-            Selected work
-          </p>
-          <h2 class="formal-section-title" data-i18n="projects.title">
-            Three projects that show visual range, spatial thinking, and
-            presentation control.
-          </h2>
-          <p class="formal-section-intro" data-i18n="projects.intro">
-            Each project here is structured for quick scanning: what it is, what
-            role I played, and what kind of design thinking it demonstrates.
-          </p>
-
-          <div class="formal-projects-stack">
-            <article class="formal-project-card">
-              <div class="formal-project-image">
-                <img
-                  src="./assets/zara-banner.png"
-                  alt="Zara Menswear Rebrand"
-                  loading="lazy"
-                />
-              </div>
-              <div class="formal-project-body">
-                <div>
-                  <p class="formal-project-tag" data-i18n="project.1.tag">
-                    Brand identity / 2026
-                  </p>
-                  <h3 class="formal-project-title" data-i18n="project.1.title">
-                    Zara Menswear Rebrand
-                  </h3>
-                  <p
-                    class="formal-project-summary"
-                    data-i18n="project.1.summary"
-                  >
-                    A retail identity project built to sharpen perception,
-                    masculinity, and store presence. The direction focused on
-                    creating a stronger visual personality for a modern menswear
-                    audience.
-                  </p>
-                </div>
-                <dl class="formal-project-meta">
-                  <div>
-                    <dt data-i18n="project.meta.role">Role</dt>
-                    <dd data-i18n="project.1.role">
-                      Brand direction and visual identity
-                    </dd>
-                  </div>
-                  <div>
-                    <dt data-i18n="project.meta.focus">Focus</dt>
-                    <dd data-i18n="project.1.focus">
-                      Positioning, logo system, retail presence
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </article>
-
-            <article class="formal-project-card is-reversed">
-              <div class="formal-project-image">
-                <img
-                  src="./assets/kitchen-banner.png"
-                  alt="Wabi-Sabi Style Kitchen"
-                  loading="lazy"
-                />
-              </div>
-              <div class="formal-project-body">
-                <div>
-                  <p class="formal-project-tag" data-i18n="project.2.tag">
-                    Interior design / 2026
-                  </p>
-                  <h3 class="formal-project-title" data-i18n="project.2.title">
-                    Wabi-Sabi Style Kitchen
-                  </h3>
-                  <p
-                    class="formal-project-summary"
-                    data-i18n="project.2.summary"
-                  >
-                    An interior concept based on the Wabi-Sabi mindset of calm
-                    imperfection. The proposal balances material warmth,
-                    proportion, and atmosphere without unnecessary noise.
-                  </p>
-                </div>
-                <dl class="formal-project-meta">
-                  <div>
-                    <dt data-i18n="project.meta.role">Role</dt>
-                    <dd data-i18n="project.2.role">
-                      Concept design and spatial mood
-                    </dd>
-                  </div>
-                  <div>
-                    <dt data-i18n="project.meta.focus">Focus</dt>
-                    <dd data-i18n="project.2.focus">
-                      Material selection, tone, lived feeling
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </article>
-
-            <article class="formal-project-card formal-elabd-card">
-              <!-- 2-Column Grid Row (Matching Cards 1 & 2 Proportions!) -->
-              <div class="formal-project-image">
-                <img
-                  src="./assets/booth-banner.jpg"
-                  alt="El Abd Booth Concept Banner"
-                  loading="lazy"
-                />
-              </div>
-              <div class="formal-project-body">
-                <div>
-                  <p class="formal-project-tag" data-i18n="project.3.tag">
-                    Spatial experience / 2026
-                  </p>
-                  <h3 class="formal-project-title" data-i18n="project.3.title">
-                    El Abd Booth Concept
-                  </h3>
-                  <p
-                    class="formal-project-summary"
-                    data-i18n="project.3.summary"
-                  >
-                    A self-directed exhibition booth concept centered on branded
-                    movement, visitor flow, and memorable spatial moments. The
-                    work demonstrates thinking in experience, not only form.
-                  </p>
-                </div>
-                <dl class="formal-project-meta">
-                  <div>
-                    <dt data-i18n="project.meta.role">Role</dt>
-                    <dd data-i18n="project.3.role">
-                      Creative direction and concept development
-                    </dd>
-                  </div>
-                  <div>
-                    <dt data-i18n="project.meta.focus">Focus</dt>
-                    <dd data-i18n="project.3.focus">
-                      Visitor journey, brand moments, 360 presentation
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              <!-- 360° Virtual Tour Viewer Row Underneath -->
-              <div class="formal-elabd-360-row">
-                <div class="formal-360-badge">▶ 360° VIRTUAL TOUR EXPERIENCE</div>
-                <iframe
-                  src="https://momento360.com/e/u/990be923242b43f592c34ebd269a2125?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=0&pitch=0&field-of-view=75&size=medium&display-plan=true"
-                  title="El Abd Booth virtual tour"
-                  loading="lazy"
-                  allow="fullscreen"
-                  referrerpolicy="no-referrer"
-                  sandbox="allow-scripts allow-same-origin"
-                ></iframe>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="formal-strengths" class="formal-section formal-section-alt">
-        <div class="formal-container">
-          <p class="formal-eyebrow" data-i18n="strengths.eyebrow">
-            Strengths / workflow
-          </p>
-          <h2 class="formal-section-title" data-i18n="strengths.title">
-            The value I bring is a mix of <span class="hl-red">visual sensitivity</span>, <span class="hl-red">spatial awareness</span>, and <span class="hl-red">fast adaptation</span>.
-          </h2>
-          <p class="formal-section-intro" data-i18n="strengths.intro">
-            These are the qualities I rely on most when moving from concept to
-            presentation.
-          </p>
-
-          <div class="formal-process-grid">
-            <article class="formal-process-card">
-              <span class="formal-process-index">01</span>
-              <h3 class="formal-process-title" data-i18n="strength.1.title">
-                Visual systems
-              </h3>
-              <p class="formal-process-copy" data-i18n="strength.1.copy">
-                I enjoy building coherent direction through type, proportion,
-                material references, and a clear visual hierarchy that stays
-                consistent across a project.
-              </p>
-            </article>
-            <article class="formal-process-card">
-              <span class="formal-process-index">02</span>
-              <h3 class="formal-process-title" data-i18n="strength.2.title">
-                Spatial thinking
-              </h3>
-              <p class="formal-process-copy" data-i18n="strength.2.copy">
-                Working across interiors and booths taught me to think in
-                circulation, perspective, and real-world experience, not only
-                isolated visuals.
-              </p>
-            </article>
-            <article class="formal-process-card">
-              <span class="formal-process-index">03</span>
-              <h3 class="formal-process-title" data-i18n="strength.3.title">
-                Learning speed
-              </h3>
-              <p class="formal-process-copy" data-i18n="strength.3.copy">
-                I pick up tools and workflows quickly, then focus on improving
-                polish so the final output feels more intentional and more
-                professional.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="formal-training" class="formal-section">
-        <div class="formal-container">
-          <p class="formal-eyebrow" data-i18n="training.eyebrow">
-            Training / exposure
-          </p>
-          <h2 class="formal-section-title" data-i18n="training.title">
-            Hands-on training that connects design thinking to real production
-            and technical workflow.
-          </h2>
-          <p class="formal-section-intro" data-i18n="training.intro">
-            The formal portfolio should show not just style, but evidence of
-            learning in real environments.
-          </p>
-
-          <div class="formal-training-shell">
-            <ol class="formal-timeline">
-              <li class="formal-timeline-item">
-                <p class="formal-timeline-date" data-i18n="training.1.date">
-                  May 2026
-                </p>
-                <div>
-                  <h3
-                    class="formal-timeline-title"
-                    data-i18n="training.1.title"
-                  >
-                    Cucina Factory Training
-                  </h3>
-                  <p class="formal-timeline-org" data-i18n="training.1.org">
-                    Furniture and kitchen manufacturing
-                  </p>
-                  <p class="formal-timeline-desc" data-i18n="training.1.desc">
-                    Hands-on exposure to materials, fabrication logic,
-                    production workflow, and how designed ideas become built
-                    outputs.
-                  </p>
-                </div>
-              </li>
-              <li class="formal-timeline-item">
-                <p class="formal-timeline-date" data-i18n="training.2.date">
-                  Sep 2025
-                </p>
-                <div>
-                  <h3
-                    class="formal-timeline-title"
-                    data-i18n="training.2.title"
-                  >
-                    Knauf Training Center
-                  </h3>
-                  <p class="formal-timeline-org" data-i18n="training.2.org">
-                    Ceilings, partitions, and wall systems
-                  </p>
-                  <p class="formal-timeline-desc" data-i18n="training.2.desc">
-                    Training on ceiling systems, partition assemblies, and wall
-                    solutions from a manufacturer-led technical context.
-                  </p>
-                </div>
-              </li>
-              <li class="formal-timeline-item">
-                <p class="formal-timeline-date" data-i18n="training.3.date">
-                  Aug 2025
-                </p>
-                <div>
-                  <h3
-                    class="formal-timeline-title"
-                    data-i18n="training.3.title"
-                  >
-                    ITI / 3D Modeling for Interior Design
-                  </h3>
-                  <p class="formal-timeline-org" data-i18n="training.3.org">
-                    Information Technology Institute / 60 hours
-                  </p>
-                  <p class="formal-timeline-desc" data-i18n="training.3.desc">
-                    Focused training in interior-oriented 3D modeling workflow,
-                    model construction, and technical presentation habits.
-                  </p>
-                </div>
-              </li>
-              <li class="formal-timeline-item">
-                <p class="formal-timeline-date" data-i18n="training.4.date">
-                  Aug 2025
-                </p>
-                <div>
-                  <h3
-                    class="formal-timeline-title"
-                    data-i18n="training.4.title"
-                  >
-                    ITI / Advanced Training
-                  </h3>
-                  <p class="formal-timeline-org" data-i18n="training.4.org">
-                    Information Technology Institute
-                  </p>
-                  <p class="formal-timeline-desc" data-i18n="training.4.desc">
-                    Follow-on advanced learning that extended the technical
-                    track and strengthened digital modeling confidence.
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section id="formal-contact" class="formal-section formal-section-alt">
-        <div class="formal-container">
-          <p class="formal-eyebrow" data-i18n="contact.eyebrow">
-            Contact / next step
-          </p>
-          <h2 class="formal-section-title" data-i18n="contact.title">
-            Open to internships, collaborations, and opportunities that value
-            craft.
-          </h2>
-          <p class="formal-section-intro" data-i18n="contact.intro">
-            If the work feels aligned, the easiest next step is to reach out
-            through one of the channels below.
-          </p>
-
-          <div class="formal-contact-grid">
-            <a
-              class="formal-contact-card"
-              href="https://www.instagram.com/ahmed_saeed2_0"
-              target="_blank"
-              rel="noopener"
-            >
-              <span
-                class="formal-contact-label"
-                data-i18n="contact.card.1.label"
-                >Instagram</span
-              >
-              <span
-                class="formal-contact-value"
-                data-i18n="contact.card.1.value"
-                >@ahmed_saeed2_0</span
-              >
-            </a>
-            <a
-              class="formal-contact-card"
-              href="https://www.behance.net/ahmedsaeed375"
-              target="_blank"
-              rel="noopener"
-            >
-              <span
-                class="formal-contact-label"
-                data-i18n="contact.card.2.label"
-                >Behance</span
-              >
-              <span
-                class="formal-contact-value"
-                data-i18n="contact.card.2.value"
-                >ahmedsaeed375</span
-              >
-            </a>
-            <a
-              class="formal-contact-card"
-              href="https://www.linkedin.com/in/ahmed-saeed-682673338"
-              target="_blank"
-              rel="noopener"
-            >
-              <span
-                class="formal-contact-label"
-                data-i18n="contact.card.3.label"
-                >LinkedIn</span
-              >
-              <span
-                class="formal-contact-value"
-                data-i18n="contact.card.3.value"
-                >ahmed-saeed-682673338</span
-              >
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <footer class="formal-footer">
-        <div class="formal-container">
-          <div class="formal-footer-shell">
-            <div>
-              <p class="formal-footer-name" data-i18n="footer.name">
-                Ahmed Saeed
-              </p>
-              <p class="formal-footer-tag" data-i18n="footer.tag">
-                Formal portfolio mode
-              </p>
-            </div>
-            <nav class="formal-footer-nav" aria-label="Footer navigation">
-              <a href="#formal-profile" data-i18n="nav.profile">Profile</a>
-              <a href="#formal-projects" data-i18n="nav.projects">Projects</a>
-              <a href="#formal-strengths" data-i18n="nav.strengths"
-                >Strengths</a
-              >
-              <a href="#formal-training" data-i18n="nav.training">Training</a>
-              <a href="#formal-contact" data-i18n="nav.contact">Contact</a>
-            </nav>
-            <div class="formal-footer-meta">
-              <p class="formal-footer-copy" data-i18n="footer.copy">
-                Built as the professional counterpart to the pixel portfolio.
-              </p>
-              <button
-                class="tool-btn"
-                id="enter-play-mode-footer"
-                type="button"
-                aria-label="Switch to creative play mode"
-                title="Switch to creative play mode"
-                data-i18n="actions.play"
-              >
-                Play Mode
-              </button>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </main>
-    <!-- END FORMAL CONTENT -->
-
-    <script src="script.js" defer></script>
-  </body>
+<dialog id="view"><div><span id="view-cap"></span><button type="button" id="view-x">Close</button></div><img id="view-img" alt=""></dialog>
+</body>
 </html>
