@@ -33,7 +33,7 @@ jobs:
       - name: Collect only the website files
         run: |
           mkdir _site
-          cp -r index.html 404.html robots.txt sitemap.xml favicon.ico css js assets _site/
+          cp -r index.html 404.html preview.html robots.txt sitemap.xml favicon.ico css js assets _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
